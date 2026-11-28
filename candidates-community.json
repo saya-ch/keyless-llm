@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-27T17:27:40.525Z",
+  "generatedAt": "2026-11-28T16:10:41.930Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 83
+      "urls": 85
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 13
+      "urls": 12
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 89
+      "urls": 87
     },
     {
       "source": "hackernews",
@@ -48,6 +48,27 @@
     }
   ],
   "candidates": [
+    {
+      "label": "modelfold.ai",
+      "base": "https://modelfold.ai/openai/v1`（Codex",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "modelfold.ai",
+      "base": "https://modelfold.ai/xai/v1`（Grok",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "modelfold.ai",
+      "base": "https://modelfold.ai/openai/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com",
@@ -114,13 +135,6 @@
     {
       "label": "edge.v2ex.com",
       "base": "https://edge.v2ex.com/chat/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.openai.com",
-      "base": "https://api.openai.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
