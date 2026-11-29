@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-28T16:10:41.930Z",
+  "generatedAt": "2026-11-29T16:15:42.129Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 85
+      "urls": 87
     },
     {
       "source": "hackernews",
@@ -14,12 +14,12 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 12
+      "urls": 13
     },
     {
       "source": "v2ex",
       "query": "openai compatible endpoint no signup",
-      "urls": 75
+      "urls": 83
     },
     {
       "source": "hackernews",
@@ -49,6 +49,20 @@
   ],
   "candidates": [
     {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "modelfold.ai",
+      "base": "https://modelfold.ai/v1`（对话、图像、视频、音频）",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "modelfold.ai",
       "base": "https://modelfold.ai/openai/v1`（Codex",
       "testModel": null,
@@ -64,28 +78,14 @@
     },
     {
       "label": "modelfold.ai",
+      "base": "https://modelfold.ai/v1/models`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "modelfold.ai",
       "base": "https://modelfold.ai/openai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "linyiapi.ai",
-      "base": "https://linyiapi.ai/v1`。",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "new.rundaocloud.com",
-      "base": "https://new.rundaocloud.com/v1/chat/completions",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -135,6 +135,41 @@
     {
       "label": "edge.v2ex.com",
       "base": "https://edge.v2ex.com/chat/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.openai.com",
+      "base": "https://api.openai.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "reapi.ai",
+      "base": "https://reapi.ai/api/v1/images/generations",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "reapi.ai",
+      "base": "https://reapi.ai/api/v1/tasks/TASK_ID",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "127.0.0.1",
+      "base": "http://127.0.0.1:17777/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "linyiapi.ai",
+      "base": "https://linyiapi.ai/v1`。",
       "testModel": null,
       "note": "",
       "source": "community"
