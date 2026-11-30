@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-29T16:15:42.129Z",
+  "generatedAt": "2026-11-30T20:14:19.644Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 87
+      "urls": 147
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 87
+      "urls": 93
     },
     {
       "source": "hackernews",
@@ -48,6 +48,13 @@
     }
   ],
   "candidates": [
+    {
+      "label": "api.example.com",
+      "base": "https://api.example.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com",
@@ -114,6 +121,13 @@
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing",
       "testModel": null,
       "note": "",
       "source": "community"
