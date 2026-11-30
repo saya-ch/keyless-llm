@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-11-29T15:33:25.254Z",
+  "generatedAt": "2026-11-30T19:12:17.378Z",
   "sources": [
     {
       "name": "freellms",
       "url": "https://raw.githubusercontent.com/freellms/free-openai-compatible-api/main/README.md",
       "extracted": 15,
-      "candidates": 11
+      "candidates": 12
     },
     {
       "name": "awesome-free-llm-apis",
       "url": "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/README.md",
-      "extracted": 25,
-      "candidates": 13
+      "extracted": 26,
+      "candidates": 14
     },
     {
       "name": "free-AI-free-token",
       "url": "https://raw.githubusercontent.com/konglong87/free-AI-free-token/main/README.md",
       "extracted": 45,
-      "candidates": 16
+      "candidates": 17
     },
     {
       "name": "free-llm-api",
       "url": "https://raw.githubusercontent.com/xyzs996/free-llm-api/main/data/providers.json",
       "extracted": 26,
-      "candidates": 21
+      "candidates": 22
     }
   ],
   "candidates": [
@@ -51,6 +51,13 @@
     {
       "label": "Cohere",
       "base": "https://api.cohere.com/v2",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
+      "label": "OpenRouter",
+      "base": "https://openrouter.ai/api/v1",
       "testModel": null,
       "note": "",
       "source": "freellms"
