@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-23T15:45:20.831Z",
+  "generatedAt": "2026-11-30T16:38:48.263Z",
   "env": "ci",
   "summary": {
     "checked": 35,
-    "confirmed": 24,
+    "confirmed": 23,
     "text": 0,
     "rejected": 2,
-    "missing": 6,
+    "missing": 7,
     "plain": 1,
     "inconclusive": 2
   },
@@ -15,9 +15,9 @@
       "id": "blockrun/nvidia/gpt-oss-120b",
       "provider": "blockrun",
       "label": "BlockRun",
-      "status": 429,
-      "verdict": "inconclusive",
-      "detail": "429 限流"
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "blockrun/nvidia/mistral-nemotron",
@@ -41,7 +41,7 @@
       "label": "BlockRun",
       "status": 200,
       "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather,get_weather"
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "kilo/cohere/north-mini-code:free",
@@ -55,9 +55,9 @@
       "id": "kilo/dots-studio/dots-3-note-preview:free",
       "provider": "kilo",
       "label": "Kilo Code",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 404,
+      "verdict": "model_missing",
+      "detail": "HTTP 404: {\"error\":\"The requested model 'dots-studio/dots-3-note-preview:free' does not exist. Please use an exact model id as listed on /api/gateway/models. If this is a"
     },
     {
       "id": "kilo/kilo-auto/free",
@@ -104,8 +104,8 @@
       "provider": "kilo",
       "label": "Kilo Code",
       "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "verdict": "text_only",
+      "detail": "200，未调用工具（可能模型选择直接回答）"
     },
     {
       "id": "kilo/openrouter/free",
@@ -175,9 +175,9 @@
       "id": "llm7/minimax-m2.7",
       "provider": "llm7",
       "label": "LLM7.io",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 400,
+      "verdict": "inconclusive",
+      "detail": "HTTP 400（非工具相关错误）: Model 'minimax-m2.7' is currently unavailable."
     },
     {
       "id": "llm7/mistral-Nemo-Instruct-2407",
@@ -264,8 +264,8 @@
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
       "status": 200,
-      "verdict": "text_only",
-      "detail": "200，未调用工具（可能模型选择直接回答）"
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "ovh/Qwen3.8-27B",
