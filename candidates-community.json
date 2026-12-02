@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-30T20:14:19.644Z",
+  "generatedAt": "2026-12-02T04:27:58.305Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 147
+      "urls": 124
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 13
+      "urls": 12
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 93
+      "urls": 94
     },
     {
       "source": "hackernews",
@@ -49,8 +49,15 @@
   ],
   "candidates": [
     {
-      "label": "api.example.com",
-      "base": "https://api.example.com",
+      "label": "api.juanbu.si",
+      "base": "https://api.juanbu.si",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "modelflare.dev",
+      "base": "https://modelflare.dev/v1`；Anthropic",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -58,76 +65,6 @@
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "modelfold.ai",
-      "base": "https://modelfold.ai/v1`（对话、图像、视频、音频）",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "modelfold.ai",
-      "base": "https://modelfold.ai/openai/v1`（Codex",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "modelfold.ai",
-      "base": "https://modelfold.ai/xai/v1`（Grok",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "modelfold.ai",
-      "base": "https://modelfold.ai/v1/models`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "modelfold.ai",
-      "base": "https://modelfold.ai/openai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名填",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/pricing",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -147,43 +84,8 @@
       "source": "community"
     },
     {
-      "label": "edge.v2ex.com",
-      "base": "https://edge.v2ex.com/chat/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.openai.com",
-      "base": "https://api.openai.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "reapi.ai",
-      "base": "https://reapi.ai/api/v1/images/generations",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "reapi.ai",
-      "base": "https://reapi.ai/api/v1/tasks/TASK_ID",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "127.0.0.1",
       "base": "http://127.0.0.1:17777/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "linyiapi.ai",
-      "base": "https://linyiapi.ai/v1`。",
       "testModel": null,
       "note": "",
       "source": "community"
