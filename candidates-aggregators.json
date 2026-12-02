@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T19:12:17.378Z",
+  "generatedAt": "2026-12-02T02:28:16.729Z",
   "sources": [
     {
       "name": "freellms",
@@ -16,8 +16,8 @@
     {
       "name": "free-AI-free-token",
       "url": "https://raw.githubusercontent.com/konglong87/free-AI-free-token/main/README.md",
-      "extracted": 45,
-      "candidates": 17
+      "extracted": 48,
+      "candidates": 18
     },
     {
       "name": "free-llm-api",
@@ -219,6 +219,13 @@
     {
       "label": "dashboard.cohere.com",
       "base": "https://dashboard.cohere.com/api-keys",
+      "testModel": null,
+      "note": "",
+      "source": "free-AI-free-token"
+    },
+    {
+      "label": "api.tokenrouter.com",
+      "base": "https://api.tokenrouter.com/v1",
       "testModel": null,
       "note": "",
       "source": "free-AI-free-token"
