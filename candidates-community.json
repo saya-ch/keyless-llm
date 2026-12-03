@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02T04:27:58.305Z",
+  "generatedAt": "2026-12-03T09:02:20.507Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 124
+      "urls": 69
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 12
+      "urls": 13
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 94
+      "urls": 101
     },
     {
       "source": "hackernews",
@@ -48,6 +48,34 @@
     }
   ],
   "candidates": [
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.natie.dev",
+      "base": "https://api.natie.dev/register?promo=A0C52BBB51784621",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.natie.dev",
+      "base": "https://api.natie.dev/docs",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
     {
       "label": "api.juanbu.si",
       "base": "https://api.juanbu.si",
@@ -64,7 +92,28 @@
     },
     {
       "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名填",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aikey365.com",
+      "base": "https://aikey365.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -79,13 +128,6 @@
     {
       "label": "api.cxbl.top",
       "base": "https://api.cxbl.top",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "127.0.0.1",
-      "base": "http://127.0.0.1:17777/v1",
       "testModel": null,
       "note": "",
       "source": "community"
