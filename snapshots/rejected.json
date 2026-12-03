@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T22:52:06.300Z",
+  "updatedAt": "2026-12-03T04:00:07.135Z",
   "entries": [
     {
       "base": "https://api.puter.com/v1",
@@ -629,6 +629,13 @@
       "reason": "/models 返回 522，无法枚举模型，也未指定 --model",
       "firstSeen": "2026-11-15T12:03:43.553Z",
       "lastChecked": "2026-11-15T12:03:43.553Z",
+      "failCount": 1
+    },
+    {
+      "base": "https://openrouter.ai/api/v1",
+      "reason": "chat 返回 401：需要鉴权，不是免鉴权来源",
+      "firstSeen": "2026-12-03T04:00:07.135Z",
+      "lastChecked": "2026-12-03T04:00:07.135Z",
       "failCount": 1
     }
   ]
