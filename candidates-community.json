@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-03T09:02:20.507Z",
+  "generatedAt": "2026-12-04T15:57:14.956Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 69
+      "urls": 89
     },
     {
       "source": "hackernews",
@@ -19,7 +19,7 @@
     {
       "source": "v2ex",
       "query": "openai compatible endpoint no signup",
-      "urls": 83
+      "urls": 79
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 101
+      "urls": 126
     },
     {
       "source": "hackernews",
@@ -48,6 +48,55 @@
     }
   ],
   "candidates": [
+    {
+      "label": "open.bigmodel.cn",
+      "base": "https://open.bigmodel.cn/api/paas/v4`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomachat.com",
+      "base": "https://api.laomachat.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomaapi.com",
+      "base": "https://api.laomaapi.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api2.laomaapi.com",
+      "base": "https://api2.laomaapi.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomachat.com",
+      "base": "https://api.laomachat.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomachat.com",
+      "base": "https://api.laomachat.com/v1`。",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomachat.com",
+      "base": "https://api.laomachat.com/v1/chat/completions`，并用实际对话验证。",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com/v1`",
@@ -64,28 +113,7 @@
     },
     {
       "label": "api.natie.dev",
-      "base": "https://api.natie.dev/register?promo=A0C52BBB51784621",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.natie.dev",
       "base": "https://api.natie.dev/docs",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.juanbu.si",
-      "base": "https://api.juanbu.si",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "modelflare.dev",
-      "base": "https://modelflare.dev/v1`；Anthropic",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -107,27 +135,6 @@
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/pricing",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.cxbl.top",
-      "base": "https://api.cxbl.top",
       "testModel": null,
       "note": "",
       "source": "community"
