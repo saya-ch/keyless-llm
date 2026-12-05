@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-04T15:57:14.956Z",
+  "generatedAt": "2026-12-05T16:22:18.382Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 89
+      "urls": 98
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 13
+      "urls": 14
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 126
+      "urls": 127
     },
     {
       "source": "hackernews",
@@ -48,6 +48,27 @@
     }
   ],
   "candidates": [
+    {
+      "label": "api.laomachat.com`",
+      "base": "https://api.laomachat.com`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomachat.xn--com`,-si1hr57g",
+      "base": "https://api.laomachat.com`，不带",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.laomachat.xn--com`,-8t2kk73a",
+      "base": "https://api.laomachat.com`，没有",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
     {
       "label": "open.bigmodel.cn",
       "base": "https://open.bigmodel.cn/api/paas/v4`",
@@ -107,34 +128,6 @@
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.natie.dev",
-      "base": "https://api.natie.dev/docs",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名填",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
       "testModel": null,
       "note": "",
       "source": "community"
