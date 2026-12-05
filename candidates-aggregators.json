@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:50:37.647Z",
+  "generatedAt": "2026-12-05T15:37:56.006Z",
   "sources": [
     {
       "name": "freellms",
@@ -10,7 +10,7 @@
     {
       "name": "awesome-free-llm-apis",
       "url": "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/README.md",
-      "extracted": 26,
+      "extracted": 27,
       "candidates": 13
     },
     {
