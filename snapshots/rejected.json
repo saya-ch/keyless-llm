@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T05:22:44.002Z",
+  "updatedAt": "2026-12-05T13:31:13.095Z",
   "entries": [
     {
       "base": "https://api.puter.com/v1",
@@ -439,8 +439,8 @@
       "base": "https://r.bing.com/rp/zh5yhbkbJVkzFqNrcigech9CW1Y.br.css",
       "reason": "/models 返回 404，无法枚举模型，也未指定 --model",
       "firstSeen": "2026-11-04T12:19:16.462Z",
-      "lastChecked": "2026-11-04T12:19:16.462Z",
-      "failCount": 1
+      "lastChecked": "2026-12-05T13:31:13.095Z",
+      "failCount": 2
     },
     {
       "base": "https://r.bing.com/rp/8YXKcnI039FrUqdxRc0GhYCz_fM.br.css",
@@ -636,6 +636,20 @@
       "reason": "chat 返回 401：需要鉴权，不是免鉴权来源",
       "firstSeen": "2026-12-03T04:00:07.135Z",
       "lastChecked": "2026-12-03T04:00:07.135Z",
+      "failCount": 1
+    },
+    {
+      "base": "https://r.bing.com/rp/mq2km3vGlSmBhmoWmAFYcw09I0o.br.css",
+      "reason": "/models 返回 404，无法枚举模型，也未指定 --model",
+      "firstSeen": "2026-12-05T13:31:13.095Z",
+      "lastChecked": "2026-12-05T13:31:13.095Z",
+      "failCount": 1
+    },
+    {
+      "base": "https://r.bing.com/rb/5k/cc,nc/LVni2ofHkbxk71uPDBKxBXi-mL8.css?bu=AdUI&or=w",
+      "reason": "base 指向网站根路径而非 API 端点，/models 返回的不是模型清单",
+      "firstSeen": "2026-12-05T13:31:13.095Z",
+      "lastChecked": "2026-12-05T13:31:13.095Z",
       "failCount": 1
     }
   ]

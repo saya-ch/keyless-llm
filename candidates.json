@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:21:27.236Z",
+  "generatedAt": "2026-12-05T13:29:40.564Z",
   "queries": [
     "free no-auth OpenAI-compatible API endpoint no API key required",
     "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
@@ -15,38 +15,57 @@
       "query": "free no-auth OpenAI-compatible API endpoint no API key required",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 23
+      "found": 9
     },
     {
       "query": "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 1
+      "found": 26
     },
     {
       "query": "\"no API key\" LLM inference endpoint openai compatible free tier",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 29
+      "found": 6
     },
     {
       "query": "openrouter alternative anonymous free api no signup",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 2
+      "found": 23
     },
     {
       "query": "免费大模型 API 匿名调用 chat completions 不用注册",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 2
+      "llmBackend": "规则兜底",
+      "found": 0
     },
     {
       "query": "public inference API free without key openai format",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 29
+      "found": 1
     }
   ],
-  "candidates": []
+  "candidates": [
+    {
+      "label": "r.bing.com",
+      "base": "https://r.bing.com/rp/zh5yhbkbJVkzFqNrcigech9CW1Y.br.css",
+      "testModel": null,
+      "note": ""
+    },
+    {
+      "label": "r.bing.com",
+      "base": "https://r.bing.com/rp/mq2km3vGlSmBhmoWmAFYcw09I0o.br.css",
+      "testModel": null,
+      "note": ""
+    },
+    {
+      "label": "r.bing.com",
+      "base": "https://r.bing.com/rb/5k/cc,nc/LVni2ofHkbxk71uPDBKxBXi-mL8.css?bu=AdUI&or=w",
+      "testModel": null,
+      "note": ""
+    }
+  ]
 }
