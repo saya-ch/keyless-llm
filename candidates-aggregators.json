@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:37:56.006Z",
+  "generatedAt": "2026-12-06T15:39:27.910Z",
   "sources": [
     {
       "name": "freellms",
@@ -10,8 +10,8 @@
     {
       "name": "awesome-free-llm-apis",
       "url": "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/README.md",
-      "extracted": 27,
-      "candidates": 13
+      "extracted": 30,
+      "candidates": 14
     },
     {
       "name": "free-AI-free-token",
@@ -135,6 +135,13 @@
     {
       "label": "proxy.gonkabroker.com",
       "base": "https://proxy.gonkabroker.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "awesome-free-llm-apis"
+    },
+    {
+      "label": "inpherio.co.uk",
+      "base": "https://inpherio.co.uk/v1",
       "testModel": null,
       "note": "",
       "source": "awesome-free-llm-apis"
