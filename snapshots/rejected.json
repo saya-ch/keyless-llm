@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T13:31:13.095Z",
+  "updatedAt": "2026-12-06T13:43:08.534Z",
   "entries": [
     {
       "base": "https://api.puter.com/v1",
@@ -650,6 +650,13 @@
       "reason": "base 指向网站根路径而非 API 端点，/models 返回的不是模型清单",
       "firstSeen": "2026-12-05T13:31:13.095Z",
       "lastChecked": "2026-12-05T13:31:13.095Z",
+      "failCount": 1
+    },
+    {
+      "base": "https://r.bing",
+      "reason": "域名解析失败（域名不存在）",
+      "firstSeen": "2026-12-06T13:43:08.534Z",
+      "lastChecked": "2026-12-06T13:43:08.534Z",
       "failCount": 1
     }
   ]
