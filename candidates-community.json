@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-05T16:22:18.382Z",
+  "generatedAt": "2026-12-06T16:22:30.615Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 98
+      "urls": 88
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 127
+      "urls": 133
     },
     {
       "source": "hackernews",
@@ -49,8 +49,15 @@
   ],
   "candidates": [
     {
-      "label": "api.laomachat.com`",
-      "base": "https://api.laomachat.com`",
+      "label": "api.laomachat.com",
+      "base": "https://api.laomachat.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yzapi.xn--dev`()-7y7i",
+      "base": "https://api.yzapi.dev`（主）",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -65,20 +72,6 @@
     {
       "label": "api.laomachat.xn--com`,-8t2kk73a",
       "base": "https://api.laomachat.com`，没有",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "open.bigmodel.cn",
-      "base": "https://open.bigmodel.cn/api/paas/v4`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.com",
-      "base": "https://api.laomachat.com/v1`",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -114,20 +107,6 @@
     {
       "label": "api.laomachat.com",
       "base": "https://api.laomachat.com/v1/chat/completions`，并用实际对话验证。",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com",
       "testModel": null,
       "note": "",
       "source": "community"
