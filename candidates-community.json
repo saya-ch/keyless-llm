@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-06T16:22:30.615Z",
+  "generatedAt": "2026-12-07T20:46:24.813Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 88
+      "urls": 157
     },
     {
       "source": "hackernews",
       "query": "free llm api no api key",
-      "urls": 41
+      "urls": 42
     },
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 14
+      "urls": 15
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 133
+      "urls": 130
     },
     {
       "source": "hackernews",
@@ -63,6 +63,13 @@
       "source": "community"
     },
     {
+      "label": "api.laomachat.com`",
+      "base": "https://api.laomachat.com`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.laomachat.xn--com`,-si1hr57g",
       "base": "https://api.laomachat.com`，不带",
       "testModel": null,
@@ -77,36 +84,15 @@
       "source": "community"
     },
     {
+      "label": "open.bigmodel.cn",
+      "base": "https://open.bigmodel.cn/api/paas/v4`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.laomaapi.com",
       "base": "https://api.laomaapi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api2.laomaapi.com",
-      "base": "https://api2.laomaapi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.com",
-      "base": "https://api.laomachat.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.com",
-      "base": "https://api.laomachat.com/v1`。",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.com",
-      "base": "https://api.laomachat.com/v1/chat/completions`，并用实际对话验证。",
       "testModel": null,
       "note": "",
       "source": "community"
