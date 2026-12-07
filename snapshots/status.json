@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T12:12:28.611Z",
+  "generatedAt": "2026-12-07T13:48:44.277Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 52,
-    "healthy": 20,
-    "limited": 15,
+    "freeModels": 51,
+    "healthy": 26,
+    "limited": 8,
     "blocked": 0,
     "failed": 17
   },
@@ -18,9 +18,9 @@
       "rate": "200 req/h/IP",
       "modelsError": "",
       "modelsFound": 468,
-      "freeModels": 20,
-      "ok": 11,
-      "limited": 0,
+      "freeModels": 19,
+      "ok": 9,
+      "limited": 1,
       "blocked": 0,
       "failed": 9,
       "models": [
@@ -43,12 +43,6 @@
           "error": "The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
         },
         {
-          "model": "baidu/ernie-5.5-flash-preview:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
-        },
-        {
           "model": "liquid/lfm-3-1.7b:free",
           "status": 200,
           "state": "healthy",
@@ -56,9 +50,9 @@
         },
         {
           "model": "particle-ai/particle-1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Provider returned error"
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
@@ -181,8 +175,8 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 2,
-      "limited": 2,
+      "ok": 3,
+      "limited": 1,
       "blocked": 0,
       "failed": 0,
       "models": [
@@ -194,21 +188,21 @@
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help."
+        },
+        {
+          "model": "nvidia/step-3.7-flash",
           "status": 200,
           "state": "healthy",
           "error": ""
         },
         {
-          "model": "nvidia/step-3.7-flash",
-          "status": 429,
-          "state": "limited",
-          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help."
-        },
-        {
           "model": "nvidia/mistral-nemotron",
-          "status": 429,
-          "state": "limited",
-          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         }
       ],
       "failStreak": 0,
@@ -223,21 +217,21 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 3,
-      "limited": 6,
+      "ok": 9,
+      "limited": 0,
       "blocked": 0,
       "failed": 1,
       "models": [
         {
           "model": "Qwen3.8-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.6-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -254,26 +248,26 @@
         },
         {
           "model": "gpt-oss-120b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-20b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Meta-Llama-3_3-70B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Mistral-Small-3.2-24B-Instruct-2506",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -349,8 +343,8 @@
       "modelsError": "",
       "modelsFound": 95,
       "freeModels": 6,
-      "ok": 1,
-      "limited": 2,
+      "ok": 2,
+      "limited": 1,
       "blocked": 0,
       "failed": 3,
       "models": [
@@ -362,9 +356,9 @@
         },
         {
           "model": "gpt-oss:20b",
-          "status": 429,
-          "state": "limited",
-          "error": "Too many requests. Please retry in 1 seconds."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "mistral-Nemo-Instruct-2407",
@@ -451,7 +445,7 @@
           "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
         }
       ],
-      "failStreak": 34,
+      "failStreak": 35,
       "suggestDead": true
     },
     {
@@ -481,7 +475,7 @@
           "error": ""
         }
       ],
-      "failStreak": 42,
+      "failStreak": 43,
       "suggestDead": true
     }
   ]
