@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-30T16:38:48.263Z",
+  "generatedAt": "2026-12-07T16:44:14.469Z",
   "env": "ci",
   "summary": {
     "checked": 35,
-    "confirmed": 23,
+    "confirmed": 17,
     "text": 0,
     "rejected": 2,
-    "missing": 7,
+    "missing": 9,
     "plain": 1,
-    "inconclusive": 2
+    "inconclusive": 6
   },
   "models": [
     {
@@ -103,9 +103,9 @@
       "id": "kilo/nvidia/nemotron-3.5-super-vl:free",
       "provider": "kilo",
       "label": "Kilo Code",
-      "status": 200,
-      "verdict": "text_only",
-      "detail": "200，未调用工具（可能模型选择直接回答）"
+      "status": -1,
+      "verdict": "inconclusive",
+      "detail": "TIMEOUT"
     },
     {
       "id": "kilo/openrouter/free",
@@ -135,17 +135,17 @@
       "id": "kilo/recursive/flint-v1.0:free",
       "provider": "kilo",
       "label": "Kilo Code",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 404,
+      "verdict": "model_missing",
+      "detail": "HTTP 404: {\"error\":\"The requested model 'recursive/flint-v1.0:free' does not exist. Please use an exact model id as listed on /api/gateway/models. If this is a newly rele"
     },
     {
       "id": "kilo/reflection/beam-free",
       "provider": "kilo",
       "label": "Kilo Code",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 404,
+      "verdict": "model_missing",
+      "detail": "HTTP 404: {\"error\":\"The requested model 'reflection/beam-free' does not exist. Please use an exact model id as listed on /api/gateway/models. If this is a newly released "
     },
     {
       "id": "kilo/xingchen-agi/xing4.0-29b-a4b:free",
@@ -159,17 +159,17 @@
       "id": "llm7/codestral-latest",
       "provider": "llm7",
       "label": "LLM7.io",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 400,
+      "verdict": "inconclusive",
+      "detail": "HTTP 400（非工具相关错误）: Model 'codestral-latest' is currently unavailable."
     },
     {
       "id": "llm7/gpt-oss:20b",
       "provider": "llm7",
       "label": "LLM7.io",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
     },
     {
       "id": "llm7/minimax-m2.7",
@@ -264,8 +264,8 @@
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
       "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "verdict": "text_only",
+      "detail": "200，未调用工具（可能模型选择直接回答）"
     },
     {
       "id": "ovh/Qwen3.8-27B",
@@ -287,9 +287,9 @@
       "id": "vireonix/auto",
       "provider": "vireonix",
       "label": "Vireonix",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 502,
+      "verdict": "inconclusive",
+      "detail": "HTTP 502: Vireonix is temporarily unavailable. Please try again shortly."
     }
   ]
 }
