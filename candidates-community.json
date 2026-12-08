@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T20:46:24.813Z",
+  "generatedAt": "2026-12-08T19:31:42.960Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 157
+      "urls": 140
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 15
+      "urls": 17
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 130
+      "urls": 129
     },
     {
       "source": "hackernews",
@@ -49,50 +49,43 @@
   ],
   "candidates": [
     {
+      "label": "aikey365.com",
+      "base": "https://aikey365.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.openai.com",
+      "base": "https://api.openai.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "reapi.ai",
+      "base": "https://reapi.ai/api/v1/images/generations",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "127.0.0.1",
+      "base": "http://127.0.0.1:17777/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.laomachat.com",
-      "base": "https://api.laomachat.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yzapi.xn--dev`()-7y7i",
-      "base": "https://api.yzapi.dev`（主）",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.com`",
-      "base": "https://api.laomachat.com`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.xn--com`,-si1hr57g",
-      "base": "https://api.laomachat.com`，不带",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomachat.xn--com`,-8t2kk73a",
-      "base": "https://api.laomachat.com`，没有",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "open.bigmodel.cn",
-      "base": "https://open.bigmodel.cn/api/paas/v4`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.laomaapi.com",
-      "base": "https://api.laomaapi.com/v1`",
+      "base": "https://api.laomachat.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
