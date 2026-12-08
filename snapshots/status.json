@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T13:48:44.277Z",
+  "generatedAt": "2026-12-08T14:42:34.405Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 51,
-    "healthy": 26,
-    "limited": 8,
+    "freeModels": 52,
+    "healthy": 21,
+    "limited": 14,
     "blocked": 0,
     "failed": 17
   },
@@ -17,24 +17,24 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 468,
-      "freeModels": 19,
-      "ok": 9,
-      "limited": 1,
+      "modelsFound": 478,
+      "freeModels": 20,
+      "ok": 2,
+      "limited": 9,
       "blocked": 0,
       "failed": 9,
       "models": [
         {
           "model": "kilo-auto/free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "recursive/flint-v1.1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "scaledown/toolcall:free",
@@ -44,21 +44,21 @@
         },
         {
           "model": "liquid/lfm-3-1.7b:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "particle-ai/particle-1:free",
-          "status": 429,
+          "status": -1,
           "state": "limited",
-          "error": "Provider returned error"
+          "error": "TIMEOUT"
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -68,21 +68,27 @@
         },
         {
           "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "openrouter/free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "kilo-auto/small",
@@ -175,8 +181,8 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 3,
-      "limited": 1,
+      "ok": 4,
+      "limited": 0,
       "blocked": 0,
       "failed": 0,
       "models": [
@@ -188,9 +194,9 @@
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "status": 429,
-          "state": "limited",
-          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/step-3.7-flash",
@@ -343,8 +349,8 @@
       "modelsError": "",
       "modelsFound": 95,
       "freeModels": 6,
-      "ok": 2,
-      "limited": 1,
+      "ok": 3,
+      "limited": 0,
       "blocked": 0,
       "failed": 3,
       "models": [
@@ -362,9 +368,9 @@
         },
         {
           "model": "mistral-Nemo-Instruct-2407",
-          "status": 429,
-          "state": "limited",
-          "error": "Too many requests. Please retry in 1 seconds."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nemotron-3-nano:30b",
@@ -445,7 +451,7 @@
           "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
         }
       ],
-      "failStreak": 35,
+      "failStreak": 36,
       "suggestDead": true
     },
     {
@@ -475,7 +481,7 @@
           "error": ""
         }
       ],
-      "failStreak": 43,
+      "failStreak": 44,
       "suggestDead": true
     }
   ]
