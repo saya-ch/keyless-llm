@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-09T17:01:34.994Z",
+  "generatedAt": "2026-12-10T18:35:37.401Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 53,
-    "healthy": 17,
-    "limited": 20,
+    "freeModels": 52,
+    "healthy": 20,
+    "limited": 15,
     "blocked": 0,
-    "failed": 16
+    "failed": 17
   },
   "providers": [
     {
@@ -17,18 +17,18 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 484,
-      "freeModels": 21,
-      "ok": 7,
-      "limited": 6,
+      "modelsFound": 483,
+      "freeModels": 20,
+      "ok": 3,
+      "limited": 9,
       "blocked": 0,
       "failed": 8,
       "models": [
         {
           "model": "kilo-auto/free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "meta/muse-ember-1.1:free",
@@ -38,9 +38,9 @@
         },
         {
           "model": "recursive/flint-v1.1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "scaledown/toolcall:free",
@@ -55,16 +55,10 @@
           "error": "TIMEOUT"
         },
         {
-          "model": "particle-ai/particle-1:free",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
           "status": -1,
           "state": "limited",
           "error": "TIMEOUT"
-        },
-        {
-          "model": "nvidia/nemotron-3.5-super-vl:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -86,15 +80,15 @@
         },
         {
           "model": "google/gemma-4-31b-it:free",
-          "status": 429,
+          "status": -1,
           "state": "limited",
-          "error": "Provider returned error"
+          "error": "TIMEOUT"
         },
         {
           "model": "openrouter/free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "kilo-auto/small",
@@ -229,63 +223,63 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 0,
-      "limited": 9,
+      "ok": 9,
+      "limited": 0,
       "blocked": 0,
       "failed": 1,
       "models": [
         {
           "model": "Qwen3.8-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.6-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.5-397B-A17B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.5-9B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-120b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-20b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Meta-Llama-3_3-70B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Mistral-Small-3.2-24B-Instruct-2506",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen2.5-VL-72B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -295,7 +289,7 @@
           "error": "The model `Mistral-Nemo-Instruct-2407` does not exist."
         }
       ],
-      "failStreak": 1,
+      "failStreak": 0,
       "suggestDead": false
     },
     {
@@ -307,19 +301,19 @@
       "modelsError": "",
       "modelsFound": 1,
       "freeModels": 1,
-      "ok": 1,
-      "limited": 0,
+      "ok": 0,
+      "limited": 1,
       "blocked": 0,
       "failed": 0,
       "models": [
         {
           "model": "auto",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 502,
+          "state": "limited",
+          "error": "Vireonix is temporarily unavailable. Please try again shortly."
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -331,19 +325,19 @@
       "modelsError": "",
       "modelsFound": 1,
       "freeModels": 1,
-      "ok": 1,
-      "limited": 0,
+      "ok": 0,
+      "limited": 1,
       "blocked": 0,
       "failed": 0,
       "models": [
         {
           "model": "gpt-4o-mini",
-          "status": 200,
-          "state": "healthy",
+          "status": 500,
+          "state": "limited",
           "error": ""
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -353,7 +347,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 92,
+      "modelsFound": 93,
       "freeModels": 6,
       "ok": 3,
       "limited": 0,
@@ -410,9 +404,9 @@
       "modelsFound": 7,
       "freeModels": 7,
       "ok": 0,
-      "limited": 5,
+      "limited": 4,
       "blocked": 0,
-      "failed": 2,
+      "failed": 3,
       "models": [
         {
           "model": "deepseek-v4.1-flash-free",
@@ -452,12 +446,12 @@
         },
         {
           "model": "flint-40b-free",
-          "status": 429,
-          "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+          "status": 410,
+          "state": "unknown",
+          "error": "Model flint-40b-free has been deprecated. Use flint-v1.1-free instead."
         }
       ],
-      "failStreak": 37,
+      "failStreak": 38,
       "suggestDead": true
     },
     {
@@ -487,7 +481,7 @@
           "error": ""
         }
       ],
-      "failStreak": 45,
+      "failStreak": 46,
       "suggestDead": true
     }
   ]
