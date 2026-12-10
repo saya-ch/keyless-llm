@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:02:28.168Z",
+  "generatedAt": "2026-12-10T19:53:31.516Z",
   "queries": [
     "free no-auth OpenAI-compatible API endpoint no API key required",
     "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
@@ -20,14 +20,14 @@
     {
       "query": "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
       "searchBackend": "bing",
-      "llmBackend": "规则兜底",
-      "found": 0
+      "llmBackend": "网关(auto)",
+      "found": 9
     },
     {
       "query": "\"no API key\" LLM inference endpoint openai compatible free tier",
       "searchBackend": "bing",
-      "llmBackend": "规则兜底",
-      "found": 0
+      "llmBackend": "网关(auto)",
+      "found": 12
     },
     {
       "query": "openrouter alternative anonymous free api no signup",
@@ -48,12 +48,5 @@
       "found": 0
     }
   ],
-  "candidates": [
-    {
-      "label": "text.pollinations.ai",
-      "base": "https://text.pollinations.ai/openai",
-      "testModel": null,
-      "note": "种子兜底"
-    }
-  ]
+  "candidates": []
 }
