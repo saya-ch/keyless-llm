@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T18:35:37.401Z",
+  "generatedAt": "2026-12-11T19:51:46.773Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 52,
-    "healthy": 20,
-    "limited": 15,
+    "freeModels": 50,
+    "healthy": 19,
+    "limited": 14,
     "blocked": 0,
     "failed": 17
   },
@@ -17,39 +17,33 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 483,
-      "freeModels": 20,
-      "ok": 3,
-      "limited": 9,
+      "modelsFound": 473,
+      "freeModels": 18,
+      "ok": 6,
+      "limited": 4,
       "blocked": 0,
       "failed": 8,
       "models": [
         {
           "model": "kilo-auto/free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "meta/muse-ember-1.1:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "recursive/flint-v1.1:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "scaledown/toolcall:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
-        },
-        {
-          "model": "liquid/lfm-3-1.7b:free",
           "status": -1,
           "state": "limited",
           "error": "TIMEOUT"
@@ -68,18 +62,12 @@
         },
         {
           "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
-        },
-        {
-          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "status": 200,
           "state": "healthy",
           "error": ""
         },
         {
-          "model": "google/gemma-4-31b-it:free",
+          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "status": -1,
           "state": "limited",
           "error": "TIMEOUT"
@@ -181,37 +169,37 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 4,
-      "limited": 0,
+      "ok": 0,
+      "limited": 4,
       "blocked": 0,
       "failed": 0,
       "models": [
         {
           "model": "nvidia/gpt-oss-120b",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/step-3.7-flash",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/mistral-nemotron",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -313,7 +301,7 @@
           "error": "Vireonix is temporarily unavailable. Please try again shortly."
         }
       ],
-      "failStreak": 1,
+      "failStreak": 2,
       "suggestDead": false
     },
     {
@@ -337,7 +325,7 @@
           "error": ""
         }
       ],
-      "failStreak": 1,
+      "failStreak": 2,
       "suggestDead": false
     },
     {
@@ -347,7 +335,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 93,
+      "modelsFound": 91,
       "freeModels": 6,
       "ok": 3,
       "limited": 0,
@@ -412,7 +400,7 @@
           "model": "deepseek-v4.1-flash-free",
           "status": 429,
           "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
         },
         {
           "model": "glm-5.3-flash-free",
@@ -424,25 +412,25 @@
           "model": "mimo-v2.6-flash-free",
           "status": 429,
           "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
         },
         {
           "model": "nemotron-3.5-super-vl-free",
           "status": 429,
           "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
         },
         {
           "model": "nemotron-3.5-lightning-free",
           "status": 429,
           "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
         },
         {
           "model": "beam-free",
-          "status": 410,
+          "status": 400,
           "state": "unknown",
-          "error": "Model beam-free has been deprecated."
+          "error": "Upstream request failed: Model is unavailable."
         },
         {
           "model": "flint-40b-free",
@@ -451,7 +439,7 @@
           "error": "Model flint-40b-free has been deprecated. Use flint-v1.1-free instead."
         }
       ],
-      "failStreak": 38,
+      "failStreak": 39,
       "suggestDead": true
     },
     {
@@ -481,7 +469,7 @@
           "error": ""
         }
       ],
-      "failStreak": 46,
+      "failStreak": 47,
       "suggestDead": true
     }
   ]
