@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:43:19.177Z",
+  "generatedAt": "2026-12-11T23:30:09.971Z",
   "sources": [
     {
       "name": "freellms",
@@ -10,8 +10,8 @@
     {
       "name": "awesome-free-llm-apis",
       "url": "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/README.md",
-      "extracted": 31,
-      "candidates": 14
+      "extracted": 33,
+      "candidates": 15
     },
     {
       "name": "free-AI-free-token",
@@ -163,6 +163,13 @@
     {
       "label": "api.siliconflow.cn",
       "base": "https://api.siliconflow.cn/v1",
+      "testModel": null,
+      "note": "",
+      "source": "awesome-free-llm-apis"
+    },
+    {
+      "label": "vaaya.ai",
+      "base": "https://vaaya.ai/api/llm/v1",
       "testModel": null,
       "note": "",
       "source": "awesome-free-llm-apis"
