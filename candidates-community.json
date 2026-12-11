@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-09T22:26:47.673Z",
+  "generatedAt": "2026-12-11T00:10:22.389Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 139
+      "urls": 64
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 14
+      "urls": 12
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 113
+      "urls": 117
     },
     {
       "source": "hackernews",
@@ -51,6 +51,13 @@
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
       "testModel": null,
       "note": "",
       "source": "community"
