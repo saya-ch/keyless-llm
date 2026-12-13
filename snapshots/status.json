@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-12T18:34:07.727Z",
+  "generatedAt": "2026-12-13T18:01:47.849Z",
   "env": "ci",
   "summary": {
     "providers": 9,
     "freeModels": 50,
-    "healthy": 14,
-    "limited": 20,
+    "healthy": 21,
+    "limited": 13,
     "blocked": 0,
     "failed": 16
   },
@@ -19,16 +19,16 @@
       "modelsError": "",
       "modelsFound": 473,
       "freeModels": 18,
-      "ok": 5,
-      "limited": 5,
+      "ok": 3,
+      "limited": 7,
       "blocked": 0,
       "failed": 8,
       "models": [
         {
           "model": "kilo-auto/free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "meta/muse-ember-1.1:free",
@@ -38,9 +38,9 @@
         },
         {
           "model": "recursive/flint-v1.1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "scaledown/toolcall:free",
@@ -50,9 +50,9 @@
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -68,9 +68,9 @@
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "openrouter/free",
@@ -211,63 +211,63 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 0,
-      "limited": 9,
+      "ok": 9,
+      "limited": 0,
       "blocked": 0,
       "failed": 1,
       "models": [
         {
           "model": "Qwen3.8-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.6-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.5-397B-A17B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.5-9B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-120b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-20b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Meta-Llama-3_3-70B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Mistral-Small-3.2-24B-Instruct-2506",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen2.5-VL-72B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -277,7 +277,7 @@
           "error": "The model `Mistral-Nemo-Instruct-2407` does not exist."
         }
       ],
-      "failStreak": 1,
+      "failStreak": 0,
       "suggestDead": false
     },
     {
@@ -325,7 +325,7 @@
           "error": ""
         }
       ],
-      "failStreak": 3,
+      "failStreak": 4,
       "suggestDead": false
     },
     {
@@ -335,7 +335,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 91,
+      "modelsFound": 93,
       "freeModels": 6,
       "ok": 3,
       "limited": 1,
@@ -364,7 +364,7 @@
           "model": "mistral-Nemo-Instruct-2407",
           "status": 429,
           "state": "limited",
-          "error": "Your free token allowance has been reached. Please retry in 87964 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
+          "error": "Your free token allowance has been reached. Please retry in 89904 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
         },
         {
           "model": "nemotron-3-nano:30b",
@@ -439,7 +439,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 40,
+      "failStreak": 41,
       "suggestDead": true
     },
     {
@@ -469,7 +469,7 @@
           "error": ""
         }
       ],
-      "failStreak": 48,
+      "failStreak": 49,
       "suggestDead": true
     }
   ]
