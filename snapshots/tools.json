@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-07T16:44:14.469Z",
+  "generatedAt": "2026-12-14T22:02:05.750Z",
   "env": "ci",
   "summary": {
     "checked": 35,
-    "confirmed": 17,
+    "confirmed": 18,
     "text": 0,
     "rejected": 2,
     "missing": 9,
-    "plain": 1,
+    "plain": 0,
     "inconclusive": 6
   },
   "models": [
@@ -103,9 +103,9 @@
       "id": "kilo/nvidia/nemotron-3.5-super-vl:free",
       "provider": "kilo",
       "label": "Kilo Code",
-      "status": -1,
-      "verdict": "inconclusive",
-      "detail": "TIMEOUT"
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "kilo/openrouter/free",
@@ -175,9 +175,9 @@
       "id": "llm7/minimax-m2.7",
       "provider": "llm7",
       "label": "LLM7.io",
-      "status": 400,
+      "status": 429,
       "verdict": "inconclusive",
-      "detail": "HTTP 400（非工具相关错误）: Model 'minimax-m2.7' is currently unavailable."
+      "detail": "429 限流"
     },
     {
       "id": "llm7/mistral-Nemo-Instruct-2407",
@@ -207,9 +207,9 @@
       "id": "ovh/gpt-oss-20b",
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
     },
     {
       "id": "ovh/Meta-Llama-3_3-70B-Instruct",
@@ -255,17 +255,17 @@
       "id": "ovh/Qwen3.5-9B",
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
     },
     {
       "id": "ovh/Qwen3.6-27B",
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
       "status": 200,
-      "verdict": "text_only",
-      "detail": "200，未调用工具（可能模型选择直接回答）"
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "ovh/Qwen3.8-27B",
@@ -287,9 +287,9 @@
       "id": "vireonix/auto",
       "provider": "vireonix",
       "label": "Vireonix",
-      "status": 502,
-      "verdict": "inconclusive",
-      "detail": "HTTP 502: Vireonix is temporarily unavailable. Please try again shortly."
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     }
   ]
 }
