@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-13T18:01:47.849Z",
+  "generatedAt": "2026-12-14T19:38:30.343Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 50,
-    "healthy": 21,
-    "limited": 13,
+    "freeModels": 52,
+    "healthy": 23,
+    "limited": 11,
     "blocked": 0,
-    "failed": 16
+    "failed": 18
   },
   "providers": [
     {
@@ -17,42 +17,54 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 473,
-      "freeModels": 18,
-      "ok": 3,
-      "limited": 7,
+      "modelsFound": 477,
+      "freeModels": 20,
+      "ok": 9,
+      "limited": 1,
       "blocked": 0,
-      "failed": 8,
+      "failed": 10,
       "models": [
         {
           "model": "kilo-auto/free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "meta/muse-ember-1.1:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "recursive/flint-v1.1:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "scaledown/toolcall:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 400,
+          "state": "unknown",
+          "error": "The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
-          "status": -1,
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "~z-ai/glm-latest:free",
+          "status": 401,
+          "state": "unknown",
+          "error": "You need to sign in to use this model."
+        },
+        {
+          "model": "z-ai/glm-5.3:free",
+          "status": 429,
           "state": "limited",
-          "error": "TIMEOUT"
+          "error": "Provider returned error"
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -62,9 +74,9 @@
         },
         {
           "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -74,9 +86,9 @@
         },
         {
           "model": "openrouter/free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "kilo-auto/small",
@@ -169,37 +181,37 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 4,
-      "limited": 0,
+      "ok": 0,
+      "limited": 4,
       "blocked": 0,
       "failed": 0,
       "models": [
         {
           "model": "nvidia/gpt-oss-120b",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/step-3.7-flash",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/mistral-nemotron",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -325,8 +337,8 @@
           "error": ""
         }
       ],
-      "failStreak": 4,
-      "suggestDead": false
+      "failStreak": 5,
+      "suggestDead": true
     },
     {
       "id": "llm7",
@@ -335,7 +347,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 93,
+      "modelsFound": 96,
       "freeModels": 6,
       "ok": 3,
       "limited": 1,
@@ -364,7 +376,7 @@
           "model": "mistral-Nemo-Instruct-2407",
           "status": 429,
           "state": "limited",
-          "error": "Your free token allowance has been reached. Please retry in 89904 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
+          "error": "Your free token allowance has been reached. Please retry in 87702 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
         },
         {
           "model": "nemotron-3-nano:30b",
@@ -439,7 +451,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 41,
+      "failStreak": 42,
       "suggestDead": true
     },
     {
@@ -469,7 +481,7 @@
           "error": ""
         }
       ],
-      "failStreak": 49,
+      "failStreak": 50,
       "suggestDead": true
     }
   ]
