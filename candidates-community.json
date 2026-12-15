@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-13T22:52:16.448Z",
+  "generatedAt": "2026-12-15T03:37:16.705Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 79
+      "urls": 162
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 11
+      "urls": 15
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 112
+      "urls": 106
     },
     {
       "source": "hackernews",
@@ -49,22 +49,43 @@
   ],
   "candidates": [
     {
+      "label": "api.easytick.cn",
+      "base": "https://api.easytick.cn/v1/quotes?symbols=600519.SH",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "yqiai.ai",
+      "base": "https://yqiai.ai/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "openai.com",
+      "base": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "openai.com",
+      "base": "https://openai.com/index/introducing-gpt-6-3-astra/#software-and-hardware-engineering",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "modelflare.dev",
+      "base": "https://modelflare.dev/v1`。确认",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "127.0.0.1",
       "base": "http://127.0.0.1:18080/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.cheapestimagen.com",
-      "base": "https://api.cheapestimagen.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "nihongai.com",
-      "base": "https://nihongai.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -84,43 +105,8 @@
       "source": "community"
     },
     {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/pricing",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
