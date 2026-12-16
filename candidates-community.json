@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T02:56:40.602Z",
+  "generatedAt": "2026-12-16T17:57:38.268Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 160
+      "urls": 171
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 106
+      "urls": 97
     },
     {
       "source": "hackernews",
@@ -49,6 +49,20 @@
   ],
   "candidates": [
     {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/models",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.mirabase.io",
       "base": "https://api.mirabase.io",
       "testModel": null,
@@ -56,78 +70,15 @@
       "source": "community"
     },
     {
-      "label": "api.mirabase.io",
-      "base": "https://api.mirabase.io/mcp",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.easytick.cn",
-      "base": "https://api.easytick.cn/v1/quotes?symbols=600519.SH",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "yqiai.ai",
-      "base": "https://yqiai.ai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "openai.com",
-      "base": "https://openai.com/index/introducing-gpt-6-3-astra",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "openai.com",
-      "base": "https://openai.com/index/introducing-gpt-6-3-astra/#software-and-hardware-engineering",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "openai.com",
-      "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名填",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.cxbl.top",
+      "base": "https://api.cxbl.top",
       "testModel": null,
       "note": "",
       "source": "community"
