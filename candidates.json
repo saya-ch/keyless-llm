@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:11:19.173Z",
+  "generatedAt": "2026-12-16T00:32:12.978Z",
   "queries": [
     "free no-auth OpenAI-compatible API endpoint no API key required",
     "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
@@ -20,14 +20,14 @@
     {
       "query": "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 1
+      "llmBackend": "规则兜底",
+      "found": 0
     },
     {
       "query": "\"no API key\" LLM inference endpoint openai compatible free tier",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 4
+      "found": 5
     },
     {
       "query": "openrouter alternative anonymous free api no signup",
@@ -38,14 +38,14 @@
     {
       "query": "免费大模型 API 匿名调用 chat completions 不用注册",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 5
+      "llmBackend": "规则兜底",
+      "found": 0
     },
     {
       "query": "public inference API free without key openai format",
       "searchBackend": "bing",
       "llmBackend": "网关(auto)",
-      "found": 14
+      "found": 2
     }
   ],
   "candidates": []
