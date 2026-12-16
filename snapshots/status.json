@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T23:26:33.220Z",
+  "generatedAt": "2026-12-16T14:36:13.668Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 53,
-    "healthy": 27,
+    "freeModels": 52,
+    "healthy": 26,
     "limited": 7,
     "blocked": 0,
     "failed": 19
@@ -18,8 +18,8 @@
       "rate": "200 req/h/IP",
       "modelsError": "",
       "modelsFound": 477,
-      "freeModels": 21,
-      "ok": 9,
+      "freeModels": 20,
+      "ok": 8,
       "limited": 1,
       "blocked": 0,
       "failed": 11,
@@ -37,16 +37,10 @@
           "error": "The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
         },
         {
-          "model": "meta/muse-ember-1.1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
-        },
-        {
           "model": "recursive/flint-v1.1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "scaledown/toolcall:free",
@@ -68,9 +62,9 @@
         },
         {
           "model": "z-ai/glm-5.3:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -343,7 +337,7 @@
           "error": ""
         }
       ],
-      "failStreak": 6,
+      "failStreak": 7,
       "suggestDead": true
     },
     {
@@ -353,7 +347,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 95,
+      "modelsFound": 97,
       "freeModels": 6,
       "ok": 3,
       "limited": 1,
@@ -382,7 +376,7 @@
           "model": "mistral-Nemo-Instruct-2407",
           "status": 429,
           "state": "limited",
-          "error": "Your free token allowance has been reached. Please retry in 88418 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
+          "error": "Your free token allowance has been reached. Please retry in 87838 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
         },
         {
           "model": "nemotron-3-nano:30b",
@@ -457,7 +451,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 43,
+      "failStreak": 44,
       "suggestDead": true
     },
     {
@@ -487,7 +481,7 @@
           "error": ""
         }
       ],
-      "failStreak": 51,
+      "failStreak": 52,
       "suggestDead": true
     }
   ]
