@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T03:37:16.705Z",
+  "generatedAt": "2026-12-16T02:56:40.602Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 162
+      "urls": 160
     },
     {
       "source": "hackernews",
@@ -49,6 +49,20 @@
   ],
   "candidates": [
     {
+      "label": "api.mirabase.io",
+      "base": "https://api.mirabase.io",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.mirabase.io",
+      "base": "https://api.mirabase.io/mcp",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.easytick.cn",
       "base": "https://api.easytick.cn/v1/quotes?symbols=600519.SH",
       "testModel": null,
@@ -77,20 +91,6 @@
       "source": "community"
     },
     {
-      "label": "modelflare.dev",
-      "base": "https://modelflare.dev/v1`。确认",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "127.0.0.1",
-      "base": "http://127.0.0.1:18080/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "openai.com",
       "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
       "testModel": null,
@@ -100,6 +100,27 @@
     {
       "label": "api.linktoagi.com",
       "base": "https://api.linktoagi.com/v1`，模型名填",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aikey365.com",
+      "base": "https://aikey365.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`",
       "testModel": null,
       "note": "",
       "source": "community"
