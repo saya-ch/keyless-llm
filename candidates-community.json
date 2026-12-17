@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T17:57:38.268Z",
+  "generatedAt": "2026-12-17T14:21:16.157Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 171
+      "urls": 85
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 97
+      "urls": 93
     },
     {
       "source": "hackernews",
@@ -50,35 +50,7 @@
   "candidates": [
     {
       "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/models",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.mirabase.io",
-      "base": "https://api.mirabase.io",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.cxbl.top",
-      "base": "https://api.cxbl.top",
+      "base": "https://api.yqiai.ai/v1`",
       "testModel": null,
       "note": "",
       "source": "community"
