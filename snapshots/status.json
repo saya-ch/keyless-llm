@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T14:36:13.668Z",
+  "generatedAt": "2026-12-17T10:04:25.013Z",
   "env": "ci",
   "summary": {
     "providers": 9,
     "freeModels": 52,
-    "healthy": 26,
-    "limited": 7,
+    "healthy": 25,
+    "limited": 8,
     "blocked": 0,
     "failed": 19
   },
@@ -17,12 +17,12 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 477,
+      "modelsFound": 476,
       "freeModels": 20,
-      "ok": 8,
-      "limited": 1,
+      "ok": 10,
+      "limited": 0,
       "blocked": 0,
-      "failed": 11,
+      "failed": 10,
       "models": [
         {
           "model": "kilo-auto/free",
@@ -38,9 +38,9 @@
         },
         {
           "model": "recursive/flint-v1.1:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "scaledown/toolcall:free",
@@ -56,9 +56,9 @@
         },
         {
           "model": "~z-ai/glm-latest:free",
-          "status": 401,
-          "state": "unknown",
-          "error": "You need to sign in to use this model."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "z-ai/glm-5.3:free",
@@ -223,8 +223,8 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 9,
-      "limited": 0,
+      "ok": 6,
+      "limited": 3,
       "blocked": 0,
       "failed": 1,
       "models": [
@@ -242,8 +242,8 @@
         },
         {
           "model": "Qwen3.5-397B-A17B",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -254,8 +254,8 @@
         },
         {
           "model": "gpt-oss-120b",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -266,8 +266,8 @@
         },
         {
           "model": "Meta-Llama-3_3-70B-Instruct",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -337,7 +337,7 @@
           "error": ""
         }
       ],
-      "failStreak": 7,
+      "failStreak": 8,
       "suggestDead": true
     },
     {
@@ -347,12 +347,12 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 97,
+      "modelsFound": 95,
       "freeModels": 6,
       "ok": 3,
-      "limited": 1,
+      "limited": 0,
       "blocked": 0,
-      "failed": 2,
+      "failed": 3,
       "models": [
         {
           "model": "gemma4:31b",
@@ -367,22 +367,22 @@
           "error": ""
         },
         {
-          "model": "minimax-m2.7",
+          "model": "mistral-Nemo-Instruct-2407",
           "status": 200,
           "state": "healthy",
           "error": ""
-        },
-        {
-          "model": "mistral-Nemo-Instruct-2407",
-          "status": 429,
-          "state": "limited",
-          "error": "Your free token allowance has been reached. Please retry in 87838 seconds. To continue with pay-as-you-go, add funds to your account and use your API key: https://dash.llm7.io/#/billing"
         },
         {
           "model": "nemotron-3-nano:30b",
           "status": 400,
           "state": "unknown",
           "error": "Model 'nemotron-3-nano:30b' is currently unavailable."
+        },
+        {
+          "model": "minimax-m2.7",
+          "status": 400,
+          "state": "unknown",
+          "error": "Model 'minimax-m2.7' is currently unavailable."
         },
         {
           "model": "codestral-latest",
@@ -451,7 +451,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 44,
+      "failStreak": 45,
       "suggestDead": true
     },
     {
@@ -481,7 +481,7 @@
           "error": ""
         }
       ],
-      "failStreak": 52,
+      "failStreak": 53,
       "suggestDead": true
     }
   ]
