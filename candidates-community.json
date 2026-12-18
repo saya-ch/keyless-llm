@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T14:21:16.157Z",
+  "generatedAt": "2026-12-18T13:51:52.948Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 85
+      "urls": 83
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 15
+      "urls": 16
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 93
+      "urls": 95
     },
     {
       "source": "hackernews",
@@ -49,8 +49,106 @@
   ],
   "candidates": [
     {
+      "label": "api.reminds-app.com",
+      "base": "https://api.reminds-app.com/v1/mcp",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.omymodel.net",
+      "base": "https://api.omymodel.net",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/guide/how-to-choose",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/models",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.xn--ai`(****-i49ll34k",
+      "base": "https://api.yqiai.ai`（**不带**",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.yqiai.ai",
       "base": "https://api.yqiai.ai/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/pricing",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/refund",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/privacy",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/coupon",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/blog/claude-code-third-party-api",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/claude",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.yqiai.ai",
+      "base": "https://api.yqiai.ai/faq",
       "testModel": null,
       "note": "",
       "source": "community"
