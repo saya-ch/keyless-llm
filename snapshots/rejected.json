@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:04:42.470Z",
+  "updatedAt": "2026-12-18T10:40:35.783Z",
   "entries": [
     {
       "base": "https://api.puter.com/v1",
@@ -626,10 +626,10 @@
     },
     {
       "base": "https://api.pollinations.ai/openai",
-      "reason": "/models 返回 522，无法枚举模型，也未指定 --model",
+      "reason": "域名解析失败（域名不存在）",
       "firstSeen": "2026-11-15T12:03:43.553Z",
-      "lastChecked": "2026-11-15T12:03:43.553Z",
-      "failCount": 1
+      "lastChecked": "2026-12-18T10:40:35.783Z",
+      "failCount": 2
     },
     {
       "base": "https://openrouter.ai/api/v1",
