@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T10:04:25.013Z",
+  "generatedAt": "2026-12-18T09:50:59.134Z",
   "env": "ci",
   "summary": {
     "providers": 9,
-    "freeModels": 52,
-    "healthy": 25,
-    "limited": 8,
+    "freeModels": 53,
+    "healthy": 17,
+    "limited": 17,
     "blocked": 0,
     "failed": 19
   },
@@ -17,10 +17,10 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 476,
-      "freeModels": 20,
-      "ok": 10,
-      "limited": 0,
+      "modelsFound": 479,
+      "freeModels": 21,
+      "ok": 8,
+      "limited": 3,
       "blocked": 0,
       "failed": 10,
       "models": [
@@ -35,6 +35,12 @@
           "status": 400,
           "state": "unknown",
           "error": "The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+        },
+        {
+          "model": "~recursive/flint-latest:free",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "recursive/flint-v1.1:free",
@@ -56,15 +62,15 @@
         },
         {
           "model": "~z-ai/glm-latest:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Provider returned error"
         },
         {
           "model": "z-ai/glm-5.3:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Provider returned error"
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -92,9 +98,9 @@
         },
         {
           "model": "kilo-auto/small",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "reflection/beam-free",
@@ -223,21 +229,21 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 6,
-      "limited": 3,
+      "ok": 0,
+      "limited": 9,
       "blocked": 0,
       "failed": 1,
       "models": [
         {
           "model": "Qwen3.8-27B",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
           "model": "Qwen3.6-27B",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -248,8 +254,8 @@
         },
         {
           "model": "Qwen3.5-9B",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -260,8 +266,8 @@
         },
         {
           "model": "gpt-oss-20b",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -272,14 +278,14 @@
         },
         {
           "model": "Mistral-Small-3.2-24B-Instruct-2506",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
           "model": "Qwen2.5-VL-72B-Instruct",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
@@ -289,7 +295,7 @@
           "error": "The model `Mistral-Nemo-Instruct-2407` does not exist."
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -337,7 +343,7 @@
           "error": ""
         }
       ],
-      "failStreak": 8,
+      "failStreak": 9,
       "suggestDead": true
     },
     {
@@ -347,7 +353,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 95,
+      "modelsFound": 93,
       "freeModels": 6,
       "ok": 3,
       "limited": 0,
@@ -451,7 +457,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 45,
+      "failStreak": 46,
       "suggestDead": true
     },
     {
@@ -481,7 +487,7 @@
           "error": ""
         }
       ],
-      "failStreak": 53,
+      "failStreak": 54,
       "suggestDead": true
     }
   ]
