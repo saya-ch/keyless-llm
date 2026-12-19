@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T09:50:59.134Z",
+  "generatedAt": "2026-12-19T09:25:28.255Z",
   "env": "ci",
   "summary": {
     "providers": 9,
     "freeModels": 53,
-    "healthy": 17,
-    "limited": 17,
+    "healthy": 19,
+    "limited": 15,
     "blocked": 0,
     "failed": 19
   },
@@ -17,15 +17,21 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 479,
+      "modelsFound": 485,
       "freeModels": 21,
-      "ok": 8,
-      "limited": 3,
+      "ok": 11,
+      "limited": 0,
       "blocked": 0,
       "failed": 10,
       "models": [
         {
           "model": "kilo-auto/free",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "prime-intellect/intellect-4:free",
           "status": 200,
           "state": "healthy",
           "error": ""
@@ -55,22 +61,16 @@
           "error": "The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
         },
         {
-          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "model": "liquid/lfm-3-1.7b:free",
           "status": 200,
           "state": "healthy",
           "error": ""
         },
         {
-          "model": "~z-ai/glm-latest:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
-        },
-        {
-          "model": "z-ai/glm-5.3:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/nemotron-3.5-lightning:free",
@@ -98,9 +98,9 @@
         },
         {
           "model": "kilo-auto/small",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "reflection/beam-free",
@@ -229,15 +229,15 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 0,
-      "limited": 9,
+      "ok": 1,
+      "limited": 8,
       "blocked": 0,
       "failed": 1,
       "models": [
         {
           "model": "Qwen3.8-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -295,7 +295,7 @@
           "error": "The model `Mistral-Nemo-Instruct-2407` does not exist."
         }
       ],
-      "failStreak": 1,
+      "failStreak": 0,
       "suggestDead": false
     },
     {
@@ -307,19 +307,19 @@
       "modelsError": "",
       "modelsFound": 1,
       "freeModels": 1,
-      "ok": 1,
-      "limited": 0,
+      "ok": 0,
+      "limited": 1,
       "blocked": 0,
       "failed": 0,
       "models": [
         {
           "model": "auto",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 502,
+          "state": "limited",
+          "error": "Vireonix is temporarily unavailable. Please try again shortly."
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -343,7 +343,7 @@
           "error": ""
         }
       ],
-      "failStreak": 9,
+      "failStreak": 10,
       "suggestDead": true
     },
     {
@@ -353,10 +353,10 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 93,
+      "modelsFound": 95,
       "freeModels": 6,
-      "ok": 3,
-      "limited": 0,
+      "ok": 2,
+      "limited": 1,
       "blocked": 0,
       "failed": 3,
       "models": [
@@ -374,9 +374,9 @@
         },
         {
           "model": "mistral-Nemo-Instruct-2407",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Too many requests. Please retry in 1 seconds."
         },
         {
           "model": "nemotron-3-nano:30b",
@@ -457,7 +457,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 46,
+      "failStreak": 47,
       "suggestDead": true
     },
     {
@@ -487,7 +487,7 @@
           "error": ""
         }
       ],
-      "failStreak": 54,
+      "failStreak": 55,
       "suggestDead": true
     }
   ]
