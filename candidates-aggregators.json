@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-19T12:06:20.886Z",
+  "generatedAt": "2026-12-20T12:15:30.213Z",
   "sources": [
     {
       "name": "freellms",
       "url": "https://raw.githubusercontent.com/freellms/free-openai-compatible-api/main/README.md",
-      "extracted": 15,
-      "candidates": 11
+      "extracted": 22,
+      "candidates": 10
     },
     {
       "name": "awesome-free-llm-apis",
@@ -58,13 +58,6 @@
     {
       "label": "NVIDIA NIM",
       "base": "https://integrate.api.nvidia.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "freellms"
-    },
-    {
-      "label": "GitHub Models",
-      "base": "https://models.github.ai/inference",
       "testModel": null,
       "note": "",
       "source": "freellms"
@@ -317,6 +310,13 @@
     {
       "label": "IBM watsonx.ai",
       "base": "https://us-south.ml.cloud.ibm.com/ml/v1",
+      "testModel": null,
+      "note": "",
+      "source": "free-llm-api"
+    },
+    {
+      "label": "GitHub Models",
+      "base": "https://models.github.ai/inference",
       "testModel": null,
       "note": "",
       "source": "free-llm-api"
