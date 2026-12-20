@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T13:14:19.747Z",
+  "generatedAt": "2026-12-20T13:17:55.763Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 69
+      "urls": 54
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 18
+      "urls": 16
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 90
+      "urls": 96
     },
     {
       "source": "hackernews",
@@ -48,6 +48,34 @@
     }
   ],
   "candidates": [
+    {
+      "label": "llmlux.com",
+      "base": "https://llmlux.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.handunai88.ai",
+      "base": "https://api.handunai88.ai/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.uxmio.com",
+      "base": "https://api.uxmio.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.cometapi.com",
+      "base": "https://api.cometapi.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
     {
       "label": "api.yqiai.ai",
       "base": "https://api.yqiai.ai",
@@ -70,78 +98,43 @@
       "source": "community"
     },
     {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/guide/how-to-choose",
+      "label": "openai.com",
+      "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/models",
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名填",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.yqiai.xn--ai`(****-i49ll34k",
-      "base": "https://api.yqiai.ai`（**不带**",
+      "label": "aikey365.com",
+      "base": "https://aikey365.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/v1`",
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/pricing",
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/refund",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/privacy",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/coupon",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/blog/claude-code-third-party-api",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/claude",
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
       "testModel": null,
       "note": "",
       "source": "community"
