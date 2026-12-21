@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T09:33:49.438Z",
+  "generatedAt": "2026-12-21T10:52:50.940Z",
   "env": "ci",
   "summary": {
     "providers": 9,
     "freeModels": 53,
-    "healthy": 15,
-    "limited": 18,
+    "healthy": 25,
+    "limited": 8,
     "blocked": 0,
     "failed": 20
   },
@@ -17,7 +17,7 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 482,
+      "modelsFound": 478,
       "freeModels": 21,
       "ok": 9,
       "limited": 1,
@@ -187,8 +187,8 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 1,
-      "limited": 3,
+      "ok": 2,
+      "limited": 2,
       "blocked": 0,
       "failed": 0,
       "models": [
@@ -206,9 +206,9 @@
         },
         {
           "model": "nvidia/step-3.7-flash",
-          "status": 429,
-          "state": "limited",
-          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/mistral-nemotron",
@@ -229,63 +229,63 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 0,
-      "limited": 9,
+      "ok": 9,
+      "limited": 0,
       "blocked": 0,
       "failed": 1,
       "models": [
         {
           "model": "Qwen3.8-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.6-27B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.5-397B-A17B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen3.5-9B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-120b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "gpt-oss-20b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Meta-Llama-3_3-70B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Mistral-Small-3.2-24B-Instruct-2506",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Qwen2.5-VL-72B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -295,7 +295,7 @@
           "error": "The model `Mistral-Nemo-Instruct-2407` does not exist."
         }
       ],
-      "failStreak": 1,
+      "failStreak": 0,
       "suggestDead": false
     },
     {
@@ -343,7 +343,7 @@
           "error": ""
         }
       ],
-      "failStreak": 11,
+      "failStreak": 12,
       "suggestDead": true
     },
     {
@@ -353,7 +353,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 94,
+      "modelsFound": 95,
       "freeModels": 6,
       "ok": 3,
       "limited": 0,
@@ -457,7 +457,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 48,
+      "failStreak": 49,
       "suggestDead": true
     },
     {
@@ -487,7 +487,7 @@
           "error": ""
         }
       ],
-      "failStreak": 56,
+      "failStreak": 57,
       "suggestDead": true
     }
   ]
