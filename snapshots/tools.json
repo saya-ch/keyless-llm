@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T22:02:05.750Z",
+  "generatedAt": "2026-12-21T12:42:12.512Z",
   "env": "ci",
   "summary": {
     "checked": 35,
-    "confirmed": 18,
+    "confirmed": 17,
     "text": 0,
     "rejected": 2,
     "missing": 9,
     "plain": 0,
-    "inconclusive": 6
+    "inconclusive": 7
   },
   "models": [
     {
@@ -23,25 +23,25 @@
       "id": "blockrun/nvidia/mistral-nemotron",
       "provider": "blockrun",
       "label": "BlockRun",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
     },
     {
       "id": "blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "provider": "blockrun",
       "label": "BlockRun",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
     },
     {
       "id": "blockrun/nvidia/step-3.7-flash",
       "provider": "blockrun",
       "label": "BlockRun",
-      "status": 200,
-      "verdict": "tools_confirmed",
-      "detail": "tool_calls: get_weather"
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
     },
     {
       "id": "kilo/cohere/north-mini-code:free",
@@ -175,9 +175,9 @@
       "id": "llm7/minimax-m2.7",
       "provider": "llm7",
       "label": "LLM7.io",
-      "status": 429,
+      "status": 400,
       "verdict": "inconclusive",
-      "detail": "429 限流"
+      "detail": "HTTP 400（非工具相关错误）: Model 'minimax-m2.7' is currently unavailable."
     },
     {
       "id": "llm7/mistral-Nemo-Instruct-2407",
@@ -207,9 +207,9 @@
       "id": "ovh/gpt-oss-20b",
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
-      "status": 429,
-      "verdict": "inconclusive",
-      "detail": "429 限流"
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "ovh/Meta-Llama-3_3-70B-Instruct",
@@ -255,9 +255,9 @@
       "id": "ovh/Qwen3.5-9B",
       "provider": "ovh",
       "label": "OVHcloud AI Endpoints",
-      "status": 429,
-      "verdict": "inconclusive",
-      "detail": "429 限流"
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "ovh/Qwen3.6-27B",
