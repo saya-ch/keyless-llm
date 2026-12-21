@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-20T13:17:55.763Z",
+  "generatedAt": "2026-12-21T16:52:35.160Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 54
+      "urls": 145
     },
     {
       "source": "hackernews",
@@ -14,12 +14,12 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 16
+      "urls": 17
     },
     {
       "source": "v2ex",
       "query": "openai compatible endpoint no signup",
-      "urls": 79
+      "urls": 88
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 96
+      "urls": 105
     },
     {
       "source": "hackernews",
@@ -63,50 +63,8 @@
       "source": "community"
     },
     {
-      "label": "api.uxmio.com",
-      "base": "https://api.uxmio.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "api.cometapi.com",
       "base": "https://api.cometapi.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.reminds-app.com",
-      "base": "https://api.reminds-app.com/v1/mcp",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.omymodel.net",
-      "base": "https://api.omymodel.net",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "openai.com",
-      "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名填",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -120,21 +78,14 @@
     },
     {
       "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
+      "base": "https://api.linktoagi.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com",
+      "label": "api.openai.com",
+      "base": "https://api.openai.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
