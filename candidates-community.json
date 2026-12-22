@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T16:52:35.160Z",
+  "generatedAt": "2026-12-22T14:59:44.735Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 145
+      "urls": 183
     },
     {
       "source": "hackernews",
@@ -14,12 +14,12 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 17
+      "urls": 14
     },
     {
       "source": "v2ex",
       "query": "openai compatible endpoint no signup",
-      "urls": 88
+      "urls": 106
     },
     {
       "source": "hackernews",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 105
+      "urls": 122
     },
     {
       "source": "hackernews",
@@ -47,48 +47,5 @@
       "urls": 0
     }
   ],
-  "candidates": [
-    {
-      "label": "llmlux.com",
-      "base": "https://llmlux.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.handunai88.ai",
-      "base": "https://api.handunai88.ai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.cometapi.com",
-      "base": "https://api.cometapi.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.openai.com",
-      "base": "https://api.openai.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    }
-  ]
+  "candidates": []
 }
