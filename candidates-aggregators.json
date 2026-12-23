@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T14:00:09.906Z",
+  "generatedAt": "2026-12-23T13:48:09.130Z",
   "sources": [
     {
       "name": "freellms",
       "url": "https://raw.githubusercontent.com/freellms/free-openai-compatible-api/main/README.md",
-      "extracted": 22,
-      "candidates": 10
+      "extracted": 32,
+      "candidates": 17
     },
     {
       "name": "awesome-free-llm-apis",
@@ -28,6 +28,20 @@
   ],
   "candidates": [
     {
+      "label": "NVIDIA NIM",
+      "base": "https://integrate.api.nvidia.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
+      "label": "ModelScope",
+      "base": "https://api-inference.modelscope.cn/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
       "label": "Groq",
       "base": "https://api.groq.com/openai/v1",
       "testModel": null,
@@ -42,13 +56,6 @@
       "source": "freellms"
     },
     {
-      "label": "Mistral AI",
-      "base": "https://api.mistral.ai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "freellms"
-    },
-    {
       "label": "Cohere",
       "base": "https://api.cohere.com/v2",
       "testModel": null,
@@ -56,8 +63,29 @@
       "source": "freellms"
     },
     {
-      "label": "NVIDIA NIM",
-      "base": "https://integrate.api.nvidia.com/v1",
+      "label": "Mistral AI",
+      "base": "https://api.mistral.ai/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
+      "label": "Ollama Cloud",
+      "base": "https://ollama.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
+      "label": "Agnes AI",
+      "base": "https://apihub.agnes-ai.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
+      "label": "Aion Labs",
+      "base": "https://api.aionlabs.ai/v1",
       "testModel": null,
       "note": "",
       "source": "freellms"
@@ -84,25 +112,39 @@
       "source": "freellms"
     },
     {
-      "label": "Z AI (Zhipu)",
+      "label": "Z AI (Zhipu AI)",
       "base": "https://open.bigmodel.cn/api/paas/v4",
       "testModel": null,
       "note": "",
       "source": "freellms"
     },
     {
-      "label": "DeepSeek",
-      "base": "https://api.deepseek.com/v1",
+      "label": "Chutes.ai",
+      "base": "https://llm.chutes.ai/v1",
       "testModel": null,
       "note": "",
       "source": "freellms"
     },
     {
-      "label": "api.aionlabs.ai",
-      "base": "https://api.aionlabs.ai/v1",
+      "label": "Glhf.chat",
+      "base": "https://glhf.chat/api/openai/v1",
       "testModel": null,
       "note": "",
-      "source": "awesome-free-llm-apis"
+      "source": "freellms"
+    },
+    {
+      "label": "Grok (xAI)",
+      "base": "https://api.x.ai/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
+    },
+    {
+      "label": "SiliconFlow",
+      "base": "https://api.siliconflow.cn/v1",
+      "testModel": null,
+      "note": "",
+      "source": "freellms"
     },
     {
       "label": "api.cohere.ai",
@@ -147,22 +189,8 @@
       "source": "awesome-free-llm-apis"
     },
     {
-      "label": "api-inference.modelscope.cn",
-      "base": "https://api-inference.modelscope.cn/v1",
-      "testModel": null,
-      "note": "",
-      "source": "awesome-free-llm-apis"
-    },
-    {
       "label": "api.runcrate.ai",
       "base": "https://api.runcrate.ai/v1",
-      "testModel": null,
-      "note": "",
-      "source": "awesome-free-llm-apis"
-    },
-    {
-      "label": "api.siliconflow.cn",
-      "base": "https://api.siliconflow.cn/v1",
       "testModel": null,
       "note": "",
       "source": "awesome-free-llm-apis"
@@ -191,13 +219,6 @@
     {
       "label": "ark.cn-beijing.volces.com",
       "base": "https://ark.cn-beijing.volces.com/api/v3",
-      "testModel": null,
-      "note": "",
-      "source": "free-AI-free-token"
-    },
-    {
-      "label": "apihub.agnes-ai.com",
-      "base": "https://apihub.agnes-ai.com/v1",
       "testModel": null,
       "note": "",
       "source": "free-AI-free-token"
@@ -294,13 +315,6 @@
       "source": "free-llm-api"
     },
     {
-      "label": "Ollama Cloud",
-      "base": "https://ollama.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "free-llm-api"
-    },
-    {
       "label": "Vercel AI Gateway",
       "base": "https://ai-gateway.vercel.sh/v1",
       "testModel": null,
@@ -338,13 +352,6 @@
     {
       "label": "DeepInfra",
       "base": "https://api.deepinfra.com/v1/openai",
-      "testModel": null,
-      "note": "",
-      "source": "free-llm-api"
-    },
-    {
-      "label": "Chutes",
-      "base": "https://llm.chutes.ai/v1",
       "testModel": null,
       "note": "",
       "source": "free-llm-api"
