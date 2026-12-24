@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T14:53:16.698Z",
+  "generatedAt": "2026-12-24T14:51:27.240Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 179
+      "urls": 99
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 18
+      "urls": 19
     },
     {
       "source": "v2ex",
@@ -70,13 +70,6 @@
       "source": "community"
     },
     {
-      "label": "api.anysearch.com",
-      "base": "https://api.anysearch.com/v1/search",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "aikey365.com",
       "base": "https://aikey365.com/v1",
       "testModel": null,
@@ -84,8 +77,8 @@
       "source": "community"
     },
     {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1",
+      "label": "api.openai.com",
+      "base": "https://api.openai.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
