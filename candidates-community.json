@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T14:51:27.240Z",
+  "generatedAt": "2026-12-25T14:46:23.415Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 99
+      "urls": 89
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 19
+      "urls": 17
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 128
+      "urls": 133
     },
     {
       "source": "hackernews",
@@ -49,8 +49,15 @@
   ],
   "candidates": [
     {
-      "label": "api.yqiai.ai",
-      "base": "https://api.yqiai.ai/v1",
+      "label": "api.clip2md.cn",
+      "base": "https://api.clip2md.cn/api/v1/mcp`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "llmlux.com",
+      "base": "https://llmlux.com/account/api",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -63,6 +70,27 @@
       "source": "community"
     },
     {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.deepseek.com",
+      "base": "https://api.deepseek.com/anthropic",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.deepseek.com",
       "base": "https://api.deepseek.com/v1",
       "testModel": null,
@@ -70,15 +98,22 @@
       "source": "community"
     },
     {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
+      "label": "api.deepseek.com",
+      "base": "https://api.deepseek.com/v1/models",
       "testModel": null,
       "note": "",
       "source": "community"
     },
     {
-      "label": "api.openai.com",
-      "base": "https://api.openai.com/v1",
+      "label": "api.cheapestimagen.com",
+      "base": "https://api.cheapestimagen.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "openai.com",
+      "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
       "testModel": null,
       "note": "",
       "source": "community"
