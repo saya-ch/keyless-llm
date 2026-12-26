@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T10:47:34.255Z",
+  "generatedAt": "2026-12-26T10:17:48.651Z",
   "env": "ci",
   "summary": {
     "providers": 9,
     "freeModels": 53,
-    "healthy": 22,
-    "limited": 12,
+    "healthy": 23,
+    "limited": 11,
     "blocked": 0,
     "failed": 19
   },
@@ -17,10 +17,10 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 487,
+      "modelsFound": 489,
       "freeModels": 21,
-      "ok": 8,
-      "limited": 3,
+      "ok": 7,
+      "limited": 4,
       "blocked": 0,
       "failed": 10,
       "models": [
@@ -38,9 +38,9 @@
         },
         {
           "model": "~recursive/flint-latest:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": -1,
+          "state": "limited",
+          "error": "TIMEOUT"
         },
         {
           "model": "recursive/flint-v1.1:free",
@@ -187,8 +187,8 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 4,
-      "limited": 0,
+      "ok": 3,
+      "limited": 1,
       "blocked": 0,
       "failed": 0,
       "models": [
@@ -206,9 +206,9 @@
         },
         {
           "model": "nvidia/step-3.7-flash",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/mistral-nemotron",
@@ -229,8 +229,8 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 6,
-      "limited": 3,
+      "ok": 8,
+      "limited": 1,
       "blocked": 0,
       "failed": 1,
       "models": [
@@ -254,14 +254,14 @@
         },
         {
           "model": "Qwen3.5-9B",
-          "status": 200,
-          "state": "healthy",
+          "status": 429,
+          "state": "limited",
           "error": ""
         },
         {
           "model": "gpt-oss-120b",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -272,14 +272,14 @@
         },
         {
           "model": "Meta-Llama-3_3-70B-Instruct",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
           "model": "Mistral-Small-3.2-24B-Instruct-2506",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -343,7 +343,7 @@
           "error": ""
         }
       ],
-      "failStreak": 16,
+      "failStreak": 17,
       "suggestDead": true
     },
     {
@@ -355,8 +355,8 @@
       "modelsError": "",
       "modelsFound": 83,
       "freeModels": 6,
-      "ok": 2,
-      "limited": 1,
+      "ok": 3,
+      "limited": 0,
       "blocked": 0,
       "failed": 3,
       "models": [
@@ -374,9 +374,9 @@
         },
         {
           "model": "mistral-Nemo-Instruct-2407",
-          "status": 429,
-          "state": "limited",
-          "error": "Too many requests. Please retry in 1 seconds."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nemotron-3-nano:30b",
@@ -457,7 +457,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 53,
+      "failStreak": 54,
       "suggestDead": true
     },
     {
@@ -487,7 +487,7 @@
           "error": ""
         }
       ],
-      "failStreak": 61,
+      "failStreak": 62,
       "suggestDead": true
     }
   ]
