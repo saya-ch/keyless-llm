@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T10:17:48.651Z",
+  "generatedAt": "2026-12-27T10:30:27.481Z",
   "env": "ci",
   "summary": {
     "providers": 9,
     "freeModels": 53,
-    "healthy": 23,
-    "limited": 11,
+    "healthy": 28,
+    "limited": 6,
     "blocked": 0,
     "failed": 19
   },
@@ -17,10 +17,10 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 489,
+      "modelsFound": 494,
       "freeModels": 21,
-      "ok": 7,
-      "limited": 4,
+      "ok": 10,
+      "limited": 1,
       "blocked": 0,
       "failed": 10,
       "models": [
@@ -38,9 +38,9 @@
         },
         {
           "model": "~recursive/flint-latest:free",
-          "status": -1,
-          "state": "limited",
-          "error": "TIMEOUT"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "recursive/flint-v1.1:free",
@@ -56,15 +56,15 @@
         },
         {
           "model": "liquid/lfm-3-1.7b:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "particle-ai/particle-1:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
@@ -187,8 +187,8 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 3,
-      "limited": 1,
+      "ok": 4,
+      "limited": 0,
       "blocked": 0,
       "failed": 0,
       "models": [
@@ -206,9 +206,9 @@
         },
         {
           "model": "nvidia/step-3.7-flash",
-          "status": 429,
-          "state": "limited",
-          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/mistral-nemotron",
@@ -229,8 +229,8 @@
       "modelsError": "",
       "modelsFound": 10,
       "freeModels": 10,
-      "ok": 8,
-      "limited": 1,
+      "ok": 9,
+      "limited": 0,
       "blocked": 0,
       "failed": 1,
       "models": [
@@ -254,8 +254,8 @@
         },
         {
           "model": "Qwen3.5-9B",
-          "status": 429,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -343,7 +343,7 @@
           "error": ""
         }
       ],
-      "failStreak": 17,
+      "failStreak": 18,
       "suggestDead": true
     },
     {
@@ -353,7 +353,7 @@
       "base": "https://api.llm7.io/v1",
       "rate": "匿名 10 req/min（仅 turbo 集）",
       "modelsError": "",
-      "modelsFound": 83,
+      "modelsFound": 84,
       "freeModels": 6,
       "ok": 3,
       "limited": 0,
@@ -457,7 +457,7 @@
           "error": "Upstream request failed: Model is unavailable."
         }
       ],
-      "failStreak": 54,
+      "failStreak": 55,
       "suggestDead": true
     },
     {
@@ -487,7 +487,7 @@
           "error": ""
         }
       ],
-      "failStreak": 62,
+      "failStreak": 63,
       "suggestDead": true
     }
   ]
