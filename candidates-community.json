@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T14:34:31.692Z",
+  "generatedAt": "2026-12-28T17:47:41.686Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 89
+      "urls": 152
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 18
+      "urls": 16
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 123
+      "urls": 132
     },
     {
       "source": "hackernews",
@@ -49,22 +49,15 @@
   ],
   "candidates": [
     {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.aigatego.com",
       "base": "https://api.aigatego.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "llmlux.com",
-      "base": "https://llmlux.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.deepseek.com",
-      "base": "https://api.deepseek.com/anthropic",
       "testModel": null,
       "note": "",
       "source": "community"
@@ -84,22 +77,8 @@
       "source": "community"
     },
     {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
       "label": "api.cxbl.top",
       "base": "https://api.cxbl.top",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "edge.v2ex.com",
-      "base": "https://edge.v2ex.com/chat/v1",
       "testModel": null,
       "note": "",
       "source": "community"
