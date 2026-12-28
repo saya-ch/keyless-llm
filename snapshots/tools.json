@@ -1,18 +1,26 @@
 {
-  "generatedAt": "2026-12-21T12:42:12.512Z",
+  "generatedAt": "2026-12-28T13:58:09.052Z",
   "env": "ci",
   "summary": {
     "checked": 35,
-    "confirmed": 17,
+    "confirmed": 19,
     "text": 0,
     "rejected": 2,
     "missing": 9,
     "plain": 0,
-    "inconclusive": 7
+    "inconclusive": 5
   },
   "models": [
     {
       "id": "blockrun/nvidia/gpt-oss-120b",
+      "provider": "blockrun",
+      "label": "BlockRun",
+      "status": 429,
+      "verdict": "inconclusive",
+      "detail": "429 限流"
+    },
+    {
+      "id": "blockrun/nvidia/mistral-nemotron",
       "provider": "blockrun",
       "label": "BlockRun",
       "status": 200,
@@ -20,28 +28,20 @@
       "detail": "tool_calls: get_weather"
     },
     {
-      "id": "blockrun/nvidia/mistral-nemotron",
-      "provider": "blockrun",
-      "label": "BlockRun",
-      "status": 429,
-      "verdict": "inconclusive",
-      "detail": "429 限流"
-    },
-    {
       "id": "blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "provider": "blockrun",
       "label": "BlockRun",
-      "status": 429,
-      "verdict": "inconclusive",
-      "detail": "429 限流"
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "blockrun/nvidia/step-3.7-flash",
       "provider": "blockrun",
       "label": "BlockRun",
-      "status": 429,
-      "verdict": "inconclusive",
-      "detail": "429 限流"
+      "status": 200,
+      "verdict": "tools_confirmed",
+      "detail": "tool_calls: get_weather"
     },
     {
       "id": "kilo/cohere/north-mini-code:free",
