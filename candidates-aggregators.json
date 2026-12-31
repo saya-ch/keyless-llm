@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:19:07.900Z",
+  "generatedAt": "2026-12-31T14:31:37.536Z",
   "sources": [
     {
       "name": "freellms",
@@ -10,8 +10,8 @@
     {
       "name": "awesome-free-llm-apis",
       "url": "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/README.md",
-      "extracted": 36,
-      "candidates": 16
+      "extracted": 40,
+      "candidates": 20
     },
     {
       "name": "free-AI-free-token",
@@ -175,8 +175,36 @@
       "source": "awesome-free-llm-apis"
     },
     {
+      "label": "api.derouter.app",
+      "base": "https://api.derouter.app/v1",
+      "testModel": null,
+      "note": "",
+      "source": "awesome-free-llm-apis"
+    },
+    {
+      "label": "api.dl.new",
+      "base": "https://api.dl.new/v1",
+      "testModel": null,
+      "note": "",
+      "source": "awesome-free-llm-apis"
+    },
+    {
+      "label": "api.flopmesh.com",
+      "base": "https://api.flopmesh.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "awesome-free-llm-apis"
+    },
+    {
       "label": "proxy.gonkabroker.com",
       "base": "https://proxy.gonkabroker.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "awesome-free-llm-apis"
+    },
+    {
+      "label": "inferdex.dev",
+      "base": "https://inferdex.dev/v1",
       "testModel": null,
       "note": "",
       "source": "awesome-free-llm-apis"
