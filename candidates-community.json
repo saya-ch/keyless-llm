@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T15:07:53.401Z",
+  "generatedAt": "2026-12-31T15:16:50.530Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 166
+      "urls": 97
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 13
+      "urls": 16
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 134
+      "urls": 116
     },
     {
       "source": "hackernews",
@@ -49,92 +49,8 @@
   ],
   "candidates": [
     {
-      "label": "api.apichatgpt.org",
-      "base": "https://api.apichatgpt.org",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "ttkit.cn",
-      "base": "https://ttkit.cn/user/api-keys",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.example.com",
-      "base": "https://api.example.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.anysearch.com",
-      "base": "https://api.anysearch.com/mcp",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/pricing",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.deepseek.com",
-      "base": "https://api.deepseek.com/anthropic",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.deepseek.com",
-      "base": "https://api.deepseek.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.deepseek.com",
-      "base": "https://api.deepseek.com/v1/models",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "openai.com",
-      "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名填",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "aikey365.com",
-      "base": "https://aikey365.com/v1",
-      "testModel": null,
-      "note": "",
-      "source": "community"
-    },
-    {
-      "label": "api.linktoagi.com",
-      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
+      "label": "api.cheapestimagen.com",
+      "base": "https://api.cheapestimagen.com/v1`",
       "testModel": null,
       "note": "",
       "source": "community"
