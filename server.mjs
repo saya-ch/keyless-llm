@@ -186,7 +186,8 @@ async function refreshModels(force = false) {
   for (const p of providers.filter((x) => x.enabled)) {
     if (p.discover === false) continue; // 只认 staticModels（如 BlockRun 免费/付费混在同一 /models 里）
     try {
-      const res = await fetch(p.base + p.modelsPath, { headers: { "User-Agent": CFG.ua } });
+      // /models 拉取限时 10s：一个挂死的上游不能把 /v1/models（会 await 本函数）拖到 undici 默认超时
+      const res = await fetch(p.base + p.modelsPath, { headers: { "User-Agent": CFG.ua }, signal: AbortSignal.timeout(10000) });
       if (!res.ok) throw new Error(`models ${res.status}`);
       const j = await res.json();
       for (const m of listModels(j)) {
@@ -381,10 +382,12 @@ async function probeModel(key) {
   const p = e && providerOf(key);
   if (!p) { markResult(key, -1, "no provider"); return -1; }
   try {
+    // 轻探测同样限时 10s：卡住的探测会占住 probing 标志，让后续 /v1/probe 全部 busy
     const res = await fetch(`${p.base}/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "User-Agent": CFG.ua },
       body: JSON.stringify({ model: e.model, messages: [{ role: "user", content: "hi" }], max_tokens: 1, stream: false }),
+      signal: AbortSignal.timeout(10000),
     });
     let msg = "";
     if (!res.ok) {
