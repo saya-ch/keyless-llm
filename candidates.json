@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:29:38.895Z",
+  "generatedAt": "2027-01-01T11:15:59.851Z",
   "queries": [
     "free no-auth OpenAI-compatible API endpoint no API key required",
     "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
@@ -9,31 +9,31 @@
     "public inference API free without key openai format"
   ],
   "searchBackend": "bing",
-  "llmBackend": "网关(auto)",
+  "llmBackend": "规则兜底",
   "rounds": [
     {
       "query": "free no-auth OpenAI-compatible API endpoint no API key required",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 6
+      "llmBackend": "规则兜底",
+      "found": 0
     },
     {
       "query": "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 1
+      "llmBackend": "规则兜底",
+      "found": 0
     },
     {
       "query": "\"no API key\" LLM inference endpoint openai compatible free tier",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 1
+      "llmBackend": "规则兜底",
+      "found": 0
     },
     {
       "query": "openrouter alternative anonymous free api no signup",
       "searchBackend": "bing",
-      "llmBackend": "网关(auto)",
-      "found": 1
+      "llmBackend": "规则兜底",
+      "found": 4
     },
     {
       "query": "免费大模型 API 匿名调用 chat completions 不用注册",
@@ -48,5 +48,24 @@
       "found": 0
     }
   ],
-  "candidates": []
+  "candidates": [
+    {
+      "label": "openrouter.aiproducthub.cn",
+      "base": "https://openrouter.aiproducthub.cn",
+      "testModel": null,
+      "note": ""
+    },
+    {
+      "label": "baike.baidu.com",
+      "base": "https://baike.baidu.com",
+      "testModel": null,
+      "note": ""
+    },
+    {
+      "label": "openrouter.dev",
+      "base": "https://openrouter.dev",
+      "testModel": null,
+      "note": ""
+    }
+  ]
 }

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T15:16:50.530Z",
+  "generatedAt": "2027-01-01T11:11:58.606Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 97
+      "urls": 90
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 16
+      "urls": 13
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 116
+      "urls": 121
     },
     {
       "source": "hackernews",
@@ -49,8 +49,267 @@
   ],
   "candidates": [
     {
+      "label": "api.khala.online",
+      "base": "https://api.khala.online/v1/models`（免费，不扣额度）。列表里没有的模型，就是当前分组没开。**卡拉不是",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.khala.online",
+      "base": "https://api.khala.online/v1`，模型名填",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.khala.online",
+      "base": "https://api.khala.online/v1/chat/completions",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.apichatgpt.org",
+      "base": "https://api.apichatgpt.org",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "ttkit.cn",
+      "base": "https://ttkit.cn/user/api-keys",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "chatgpt.com",
+      "base": "https://chatgpt.com/api/auth/session`；",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.example.com",
+      "base": "https://api.example.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.deepseek.com",
+      "base": "https://api.deepseek.com/anthropic",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.deepseek.com",
+      "base": "https://api.deepseek.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.deepseek.com",
+      "base": "https://api.deepseek.com/v1/models",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
       "label": "api.cheapestimagen.com",
       "base": "https://api.cheapestimagen.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "openai.com",
+      "base": "https://openai.com/form/enterprise-trusted-access-for-cyber",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/sign-up?utm_source=v2ex&utm_medium=community&utm_campaign=sol61_20261009&utm_content=signup",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名填",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing?utm_source=v2ex&utm_medium=community&utm_campaign=sol61_20261009&utm_content=pricing",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/sign-up?utm_source=v2ex&utm_medium=community&utm_campaign=sol61_20261009&utm_content=footer_signup",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aikey365.com",
+      "base": "https://aikey365.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/sign-up?utm_source=v2ex&utm_medium=community&utm_campaign=multimodel_20260929&utm_content=signup",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`，模型名用表里的完整",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing?utm_source=v2ex&utm_medium=community&utm_campaign=multimodel_20260929&utm_content=pricing",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing?utm_source=v2ex&utm_medium=community&utm_campaign=sol_launch_20260924&utm_content=pricing",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/sign-up?utm_source=v2ex&utm_medium=community&utm_campaign=sol_launch_20260924&utm_content=signup",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1`",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/sign-up?utm_source=v2ex&utm_medium=community&utm_campaign=direct_price_20260917&utm_content=signup",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/pricing",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.linktoagi.com",
+      "base": "https://api.linktoagi.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.cxbl.top",
+      "base": "https://api.cxbl.top",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "edge.v2ex.com",
+      "base": "https://edge.v2ex.com/chat/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.openai.com",
+      "base": "https://api.openai.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "reapi.ai",
+      "base": "https://reapi.ai/api/v1/images/generations",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "reapi.ai",
+      "base": "https://reapi.ai/api/v1/tasks/TASK_ID",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.anysearch.com",
+      "base": "https://api.anysearch.com/mcp",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aiclub.center",
+      "base": "https://aiclub.center/api-tester",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aiclub.center",
+      "base": "https://aiclub.center/api-calculator",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aiclub.center",
+      "base": "https://aiclub.center/api/mcp`（可直接配进",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "promptvv.com",
+      "base": "https://promptvv.com/api/mcp`（在客户端配置",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.clip2md.cn",
+      "base": "https://api.clip2md.cn/api/v1/mcp`",
       "testModel": null,
       "note": "",
       "source": "community"
