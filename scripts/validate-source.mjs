@@ -61,9 +61,19 @@ function listModels(j) {
   return [];
 }
 
+// 模型 id 归一化：/models 或 candidates.json 里的模型项可能是字符串，也可能是 {id, name, ...} 对象
+// （例如 Free.ai 的 /models 返回 {id, context_length}；CI 工作流会把 staticModels[0] 整个对象当 testModel 传进来）。
+// 进 chat 请求体的 model 字段必须是字符串 id。
+function normalizeModelId(m) {
+  if (m == null) return null;
+  if (typeof m === "string") return m.trim() || null;
+  if (typeof m === "object") return String(m.id || m.name || "").trim() || null;
+  return String(m).trim() || null;
+}
+
 // 从响应里挑模型名
 function pickModels(j) {
-  return listModels(j).map((m) => String(m.id || m.name || "").trim()).filter(Boolean);
+  return listModels(j).map((m) => normalizeModelId(m)).filter(Boolean);
 }
 
 // 判断一次 chat 响应是不是「真出字」
@@ -84,8 +94,9 @@ function looksLikeRealCompletion(j, text) {
 }
 
 // ── 校验单个来源 ──────────────────────────────────────────────────
-async function validateSource(base, modelHint) {
+async function validateSource(base, modelHint, extraModels = []) {
   base = String(base || "").replace(/\/+$/, "");
+  modelHint = normalizeModelId(modelHint);
   const report = {
     base,
     // verdict: "keyless" | "not-keyless" | "limited"
@@ -165,25 +176,49 @@ async function validateSource(base, modelHint) {
     }
     return report;
   }
-  const cr = await req(base + "/chat/completions", {
-    method: "POST",
-    body: JSON.stringify({ model: testModel, messages: [{ role: "user", content: "ping" }], max_tokens: 8, stream: false }),
-  });
-  const cj = parseJson(cr.text);
-  const real = looksLikeRealCompletion(cj, cr.text);
-  report.chatEndpoint = { status: cr.status, model: testModel, real: real.ok, detail: real.reason };
+  // 候选模型序列：hint → candidates.json 给的候选列表（如 providers.json 的 staticModels）→ /models 列表。
+  // 模型可用性每天在变（例如 LLM7 的 turbo 集今天 3 个下线），门禁要判的是「是否免鉴权」，
+  // 不能被某个模型临时下线打成失败。最多试 5 个。
+  const seenModels = new Set();
+  const candidateModels = [];
+  for (const m of [testModel, ...extraModels, ...report.models]) {
+    const id = normalizeModelId(m);
+    if (id && !seenModels.has(id)) { seenModels.add(id); candidateModels.push(id); }
+    if (candidateModels.length >= 5) break;
+  }
+  let cr = null, real = null, usedModel = testModel;
+  const attempts = [];
+  for (let i = 0; i < candidateModels.length; i++) {
+    const m = candidateModels[i];
+    cr = await req(base + "/chat/completions", {
+      method: "POST",
+      body: JSON.stringify({ model: m, messages: [{ role: "user", content: "ping" }], max_tokens: 8, stream: false }),
+    });
+    const cj = parseJson(cr.text);
+    real = looksLikeRealCompletion(cj, cr.text);
+    usedModel = m;
+    report.modelTested = m;
+    report.chatEndpoint = { status: cr.status, model: m, real: real.ok, detail: real.reason };
+    attempts.push(`${m} → ${cr.status}`);
+    if (cr.status === 429) break;                     // 匿名被限流：仍属免鉴权，定性完成
+    if (cr.ok && real.ok) break;                      // 真出字：定性完成
+    // 首个候选（providers.json 指定的免费模型）就 401/403：免费声明本身错了 → 判非免鉴权
+    if (i === 0 && (cr.status === 401 || cr.status === 403)) break;
+    // 其余情况（400/404 模型下线、回退到付费模型 401、200 非真实生成、网络错）→ 换下一个模型
+  }
+  const triedNote = attempts.length > 1 ? `（试过 ${attempts.join("、")}）` : "";
 
-  if (cr.status === 401) report.reasons.push("chat 返回 401：需要鉴权，不是免鉴权来源");
-  else if (cr.status === 403) report.reasons.push("chat 返回 403：被拒绝访问");
+  if (cr.status === 401) report.reasons.push(`chat 返回 401：需要鉴权，不是免鉴权来源${triedNote}`);
+  else if (cr.status === 403) report.reasons.push(`chat 返回 403：被拒绝访问${triedNote}`);
   else if (cr.status === 429) {
     // 429 = 匿名请求被配额拒绝，说明「不需要 key」是成立的，只是当下没额度
     report.reasons.push("chat 返回 429：匿名额度/频率受限 —— 仍属免鉴权来源，但当下不可用");
     report.notes.push("429 通常是限流或当日额度用尽，换时段复测可再定性");
     report.verdict = "limited";
     report.ok = true;
-  } else if (cr.status === -1) report.reasons.push(`chat 网络失败: ${cr.error}`);
-  else if (!cr.ok) report.reasons.push(`chat 返回 ${cr.status}`);
-  else if (!real.ok) report.reasons.push(`chat 返回 200 但不是真实生成: ${real.reason}`);
+  } else if (cr.status === -1) report.reasons.push(`chat 网络失败: ${cr.error}${triedNote}`);
+  else if (!cr.ok) report.reasons.push(`chat 返回 ${cr.status}${triedNote}`);
+  else if (!real.ok) report.reasons.push(`chat 返回 200 但不是真实生成: ${real.reason}${triedNote}`);
   else {
     report.verdict = "keyless";
     report.ok = true;
@@ -194,7 +229,7 @@ async function validateSource(base, modelHint) {
     const kr = await req(base + "/chat/completions", {
       method: "POST",
       headers: { Authorization: "Bearer sk-keyless-invalid-probe" },
-      body: JSON.stringify({ model: testModel, messages: [{ role: "user", content: "ping" }], max_tokens: 8, stream: false }),
+      body: JSON.stringify({ model: usedModel, messages: [{ role: "user", content: "ping" }], max_tokens: 8, stream: false }),
     });
     report.notes.push(`带无效 key 请求返回 ${kr.status}（与匿名一致即说明不校验 key）`);
   }
@@ -211,7 +246,7 @@ async function main() {
   if (file) {
     const p = path.resolve(process.cwd(), file);
     const j = JSON.parse(fs.readFileSync(p, "utf8"));
-    targets = (j.candidates || j.providers || []).map((c) => ({ base: c.base, model: c.testModel || c.model || null, label: c.label || c.id || c.base }));
+    targets = (j.candidates || j.providers || []).map((c) => ({ base: c.base, model: normalizeModelId(c.testModel ?? c.model ?? null), models: (c.testModels || c.fallbackModels || []).map(normalizeModelId).filter(Boolean), label: c.label || c.id || c.base }));
   } else {
     const base = arg("--base", null);
     if (!base) {
@@ -223,7 +258,7 @@ async function main() {
 
   const reports = [];
   for (const t of targets) {
-    const r = await validateSource(t.base, t.model);
+    const r = await validateSource(t.base, t.model, t.models || []);
     r.label = t.label;
     reports.push(r);
     if (!asJson) {
