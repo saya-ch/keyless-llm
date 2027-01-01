@@ -40,7 +40,6 @@ const CFG = {
   probeOnStart: int(env("PROBE_ON_START", 0), 0), // 1=启动时探一轮（会消耗额度）
   modelsRefresh: int(env("MODELS_TTL", 1800), 1800),
   logDir: env("LOGDIR", path.join(__dirname, "logs")),
-  catalogPath: env("CATALOG", path.join(__dirname, "models.catalog.json")),
   providersPath: env("PROVIDERS", path.join(__dirname, "providers.json")),
   maxAttempts: int(env("ATTEMPTS", 2), 2),       // 含首次，最多转移次数
   // ── auto 伪模型 ────────────────────────────────────────────────
@@ -63,9 +62,6 @@ const CFG = {
   autoBudget: int(env("AUTO_BUDGET", 45000), 45000),     // auto 模式整个请求的时间预算
 };
 function int(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
-
-// 无 -free 后缀但标价为 0 的模型（内嵌目录 cost=0）
-const FREE_NOSUFFIX = new Set(["big-pickle", "beam-free", "grok-code"]);
 
 // ── 模型目录与状态 ────────────────────────────────────────────────
 let providers = [];                     // [{id,label,base,rate,freeRule,...}]
