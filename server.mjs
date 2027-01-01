@@ -1344,11 +1344,43 @@ function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 // ── 日志 ──────────────────────────────────────────────────────────
 // proxy.log（网关日志）与 requests.log（请求记录）必须是两个独立流：
 // 共用一个 logStream 会让先创建的 proxy.log 吞掉请求记录，requests.log 永远不会生成。
+// 两个流都按天 + 按大小轮转：当前文件跨 UTC 日期或写满 KEYLESS_LOG_MAX_BYTES（默认 10MB）时
+// 重命名为 <name>.<内容所属日期>.<序号>，每类保留最近 KEYLESS_LOG_KEEP（默认 7）份；
+// JSON 行格式不变，轮转只是换文件名，观测命令照常可用。
 let logStream = null;
 let reqLogStream = null;
 function openLog(name) {
   fs.mkdirSync(CFG.logDir, { recursive: true });
-  return fs.createWriteStream(path.join(CFG.logDir, name), { flags: "a" });
+  const maxBytes = int(env("LOG_MAX_BYTES", 10 * 1024 * 1024), 10 * 1024 * 1024);
+  const keep = int(env("LOG_KEEP", 7), 7);
+  const file = () => path.join(CFG.logDir, name);
+  const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const statSize = () => { try { return fs.statSync(file()).size; } catch { return 0; } };
+  const statDay = () => { try { return dayOf(fs.statSync(file()).mtimeMs); } catch { return null; } };
+  const rotate = () => {
+    // 轮转文件按内容所属日期命名（取文件最后写入的 UTC 日期）；序号在同一天内递增，避免互相覆盖
+    const contentDay = statDay() || dayOf(Date.now());
+    let n = 1;
+    while (fs.existsSync(path.join(CFG.logDir, `${name}.${contentDay}.${n}`))) n++;
+    try { fs.renameSync(file(), path.join(CFG.logDir, `${name}.${contentDay}.${n}`)); } catch {}
+    try {
+      const olds = fs.readdirSync(CFG.logDir)
+        .filter((f) => f.startsWith(`${name}.`) && /^\d{4}-\d{2}-\d{2}\.\d+$/.test(f.slice(name.length + 1)))
+        .map((f) => ({ f, m: fs.statSync(path.join(CFG.logDir, f)).mtimeMs }))
+        .sort((a, b) => b.m - a.m);
+      for (const x of olds.slice(keep)) { try { fs.unlinkSync(path.join(CFG.logDir, x.f)); } catch {} }
+    } catch {}
+  };
+  return {
+    // 同步追加而非长开 WriteStream：轮转（rename）与写行之间没有异步缓冲竞争
+    write(line) {
+      try {
+        const size = statSize();
+        if (size > 0 && (statDay() !== dayOf(Date.now()) || size + Buffer.byteLength(line) > maxBytes)) rotate();
+        fs.appendFileSync(file(), line);
+      } catch {}
+    },
+  };
 }
 function log(level, msg) {
   const line = JSON.stringify({ ts: new Date().toISOString(), level, msg });
