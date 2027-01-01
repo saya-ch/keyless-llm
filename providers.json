@@ -1,5 +1,8 @@
 {
   "_comment": "免鉴权免费大模型来源。freeRule 决定哪些模型算免费；staticModels 是拉不到 /models 时的兜底。",
+  "_dispositionLog": [
+    "2026-12-31 处置：chat / opencode / aihorde 复核后停用（enabled=false）。依据探测快照 snapshots/status.json，三者连续 22/59/67 轮无任何可用模型且 suggestDead=true，详见 MAINTENANCE-REPORT.md 问题 H1；恢复前需人工复测通过。"
+  ],
   "providers": [
     {
       "id": "kilo",
@@ -119,7 +122,7 @@
       "freeRule": { "type": "all" },
       "extraFree": [],
       "rate": "公平使用，未公开限额",
-      "enabled": true,
+      "enabled": false,
       "comment": "免 key 的 OpenAI 兼容代理，接受任意模型名。/models 不返回真实清单（把请求也当聊天回答），只能静态声明。ctx 未知 → 不进 auto 池，靠显式模型名访问。",
       "staticModels": [
         { "id": "gpt-4o-mini", "tools": false, "comment": "2026-10-29 实测：HTTP 400 Tool calling is not supported，仅文本对话，不进 auto 池" }
@@ -153,7 +156,7 @@
       "freeRule": { "type": "contains", "value": "-free" },
       "extraFree": ["big-pickle", "beam-free", "grok-code"],
       "rate": "匿名免费车道：需模拟官方客户端指纹（UA/session/工具集），免费额度按 project × 出口 IP 记账，用尽返回 429",
-      "enabled": true,
+      "enabled": false,
       "comment": "指纹逻辑移植自 dsh-our-free-model（见 docs/opencode-free-lane.md）。额度按 IP 计：本机/CI 出口可能已用尽（429），干净 IP 通常有额度。",
       "staticModels": [
         "deepseek-v4.1-flash-free",
@@ -175,7 +178,7 @@
       "api": "ai-horde",
       "apiKey": "0000000000",
       "rate": "公开匿名 key（0000000000），社区众包算力；排队 0~40+，生成通常 3~10s",
-      "enabled": true,
+      "enabled": false,
       "comment": "官方公开的匿名 key 0000000000，无需注册。非 OpenAI 兼容：网关负责异步提交+轮询，只支持非流式。模型来自社区 worker，可用性会波动。",
       "staticModels": [
         { "id": "wicked-tutu-26b-w8a16", "context_length": 4096 },
