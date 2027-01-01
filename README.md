@@ -70,7 +70,7 @@ python scripts/make_lnk.py   # 生成桌面 keyless-llm.lnk（脚本依赖作者
 | ch.at        | `ch.at/v1`                    | 1    | 公平使用，未公开限额 |
 | LLM7.io      | `api.llm7.io/v1`              | 5    | 匿名 10 次/分钟 |
 
-启用来源与免费模型数随上游可用性动态变化，不写死数字——每日探测快照 `snapshots/status.json` 是唯一事实来源（截稿口径 2026-12-31：6 个启用来源、43 个免费模型）。其中 nemotron-3-nano 等支持 1M 上下文。这些模型是 `gpt-oss`、`nemotron` 这类开源权重模型，跑在 NVIDIA、Poolside、Cohere 等基础设施上。另有 4 个来源停用观察中（pollinations-gen、opencode、chat、aihorde，2026-12-31 处置），见[来源](#来源)。
+启用来源与免费模型数随上游可用性动态变化，不写死数字——每日探测快照 `snapshots/status.json` 是唯一事实来源（截稿口径 2027-01-01：7 个启用来源、57 个免费模型）。其中 nemotron-3-nano 等支持 1M 上下文。这些模型是 `gpt-oss`、`nemotron` 这类开源权重模型，跑在 NVIDIA、Poolside、Cohere 等基础设施上。另有 4 个来源停用观察中（pollinations-gen、opencode、chat、aihorde，2026-12-31 处置），见[来源](#来源)。
 
 问题在于它们不能直接拼在一起用：
 
@@ -146,6 +146,7 @@ API Key 填 `sk-keyless-local`（本地自设，仅用于挡本机其它程序�
 | `vireonix`     | `vireonix.ai/v1`              | `staticModels` 手工收录 | 免 key 免账号，唯一模型 `auto`（1M ctx 路由），20M 入/200K 出 tokens 每小时每 IP |
 | `chat`         | `ch.at/v1`                    | `staticModels` 手工收录 | **已停用**（2026-12-31：连续 22 轮无可用模型）。免 key OpenAI 兼容代理，接受任意模型名；`/models` 是假的（把请求也当聊天），只能静态声明 |
 | `llm7`         | `api.llm7.io/v1`              | `tier == "turbo"`      | 免 key 免账号，匿名 10 req/min；仅 turbo 集 5 个模型可用，pro 集需付费 token |
+| `freeai`       | `api.free.ai/v1`              | 全部（`pricing` 均为 0） | 免 key 免账号，14 个模型（qwen/mistral/deepseek 系 + auto 路由，32K ctx）；无公开限速数字，2027-01-01 实测连续请求均 200 |
 | `aihorde`      | `aihorde.net/api/v2`          | `staticModels` 手工收录 | **已停用**（2026-12-31：连续 67 轮无可用模型）。**公开匿名 key**（`0000000000`），社区众包算力；非 OpenAI 兼容，网关适配异步提交+轮询，仅非流式 |
 | `pollinations-gen` | `gen.pollinations.ai/v1`  | 全部                    | **已停用**：匿名额度极小，耗尽后 401，恢复前不启用 |
 | `opencode`     | `opencode.ai/inference/openai/v1` | id 含 `-free`     | **已停用**（2026-12-31：连续 59 轮无可用模型）。匿名免费车道，需模拟官方客户端指纹（UA / session / 官方工具集 / 系统提示）；移植自 dsh-our-free-model，见 [接入笔记](docs/opencode-free-lane.md) |

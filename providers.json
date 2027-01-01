@@ -147,6 +147,33 @@
       ]
     },
     {
+      "id": "freeai",
+      "label": "Free.ai",
+      "base": "https://api.free.ai/v1",
+      "modelsPath": "/models",
+      "freeRule": { "type": "all" },
+      "extraFree": [],
+      "rate": "未公开（无 RateLimit / Retry-After 响应头；2027-01-01 实测连续请求均 200）",
+      "enabled": true,
+      "comment": "免 key 免账号，OpenAI 兼容。2027-01-01 实测：匿名 GET /models 200（14 个模型，全部 pricing.prompt/completion=0，context_length 32768）；匿名 POST /chat/completions 200 真出字：qwen3-8b 378ms、mistral 518ms、auto-fast 826ms、deepseek-r1 1037ms；带无效 key 同样 200（不校验 key）。来源：free-ai-providers 聚合清单（minecraftbefile-maker）与 freellmapihub.com 交叉提及。",
+      "staticModels": [
+        { "id": "auto", "context_length": 32768 },
+        { "id": "auto-coding", "context_length": 32768 },
+        { "id": "auto-reasoning", "context_length": 32768 },
+        { "id": "auto-fast", "context_length": 32768 },
+        { "id": "auto-chat", "context_length": 32768 },
+        { "id": "qwen7b", "context_length": 32768 },
+        { "id": "qwen3-8b", "context_length": 32768 },
+        { "id": "qwen-coder", "context_length": 32768 },
+        { "id": "qwen3-coder", "context_length": 32768 },
+        { "id": "mistral", "context_length": 32768 },
+        { "id": "qwen-vl", "context_length": 32768 },
+        { "id": "qwen25-vl", "context_length": 32768 },
+        { "id": "deepseek-r1", "context_length": 32768 },
+        { "id": "deepseek-r1-7b", "context_length": 32768 }
+      ]
+    },
+    {
       "id": "opencode",
       "label": "OpenCode Zen",
       "base": "https://opencode.ai/inference/openai/v1",
