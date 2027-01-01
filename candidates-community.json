@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T15:16:50.530Z",
+  "generatedAt": "2027-01-01T15:49:31.916Z",
   "sources": [
     {
       "source": "v2ex",
       "query": "free llm api no api key",
-      "urls": 97
+      "urls": 92
     },
     {
       "source": "hackernews",
@@ -14,7 +14,7 @@
     {
       "source": "github-repos",
       "query": "free llm api no api key",
-      "urls": 16
+      "urls": 14
     },
     {
       "source": "v2ex",
@@ -34,7 +34,7 @@
     {
       "source": "v2ex",
       "query": "免鉴权 大模型 api 免费",
-      "urls": 116
+      "urls": 121
     },
     {
       "source": "hackernews",
@@ -49,8 +49,36 @@
   ],
   "candidates": [
     {
-      "label": "api.cheapestimagen.com",
-      "base": "https://api.cheapestimagen.com/v1`",
+      "label": "api.apichatgpt.org",
+      "base": "https://api.apichatgpt.org",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.deepseek.com",
+      "base": "https://api.deepseek.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "aikey365.com",
+      "base": "https://aikey365.com/v1",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.cxbl.top",
+      "base": "https://api.cxbl.top",
+      "testModel": null,
+      "note": "",
+      "source": "community"
+    },
+    {
+      "label": "api.openai.com",
+      "base": "https://api.openai.com/v1",
       "testModel": null,
       "note": "",
       "source": "community"
