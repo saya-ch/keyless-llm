@@ -220,3 +220,108 @@
 - `node scripts/test_protocols.mjs`：**18/18 通过**（修复前 15/17）——新增 `openai default non-stream` PASS；原失败的 `failover on 429`（M1 生效）与 `state machine limited`（L8 断言修正）转 PASS。
 - M3 旁证：测试运行日志目录出现独立的 requests.log（10 条请求记录），proxy.log 中请求记录为 0 条。
 - `node --check server.mjs` 通过。
+
+
+---
+
+## 新来源清单（2027-01-01 补充采集）
+
+按老板补充任务：本地跑了三条 discover 线并做了一轮 agent 式搜索，对 57 个新候选做了 validate-source 实测（绝不带鉴权头、20s 超时、每条 1–3 个请求），对通过的来源做了深挖与网关端到端冒烟。
+
+### 采集方法
+
+- `node scripts/discover-aggregators.mjs`：4 个 GitHub 聚合清单 → 54 个候选（多为需 key 的商业大厂）；`candidates-aggregators.json` 已重写
+- `node scripts/discover-community.mjs`：Reddit / Hacker News / V2EX / GitHub 搜索 → 38 条原始片段（含反引号残留等毛边，见问题 L7）；`candidates-community.json` 已重写
+- `node scripts/discover-with-agent.mjs`：本机无网关运行，LLM 网关/直连均失败后走规则兜底（DuckDuckGo 解析失败、Bing 105 条链接、规则提取 3 条均为噪音域名），`candidates.json` 已重写
+- 我自己的一轮 agent 式搜索（web_search）：发现两个当前脚本未覆盖的新聚合清单（freellmapihub.com、minecraftbefile-maker/free-ai-providers）以及 Khala 等站点资料，补充候选并交叉验证来源声明
+- `node scripts/validate-source.mjs --file <候选池> --json`：两批共 57 个端点（第一批 23 个 + 第二批 34 个）
+
+### 结论：新增 1 个启用来源（Free.ai），2 个 keyless 候选不新增
+
+| 来源 | base | 探测结果 | 建议 enabled | 证据链接 |
+| --- | --- | --- | --- | --- |
+| **Free.ai** | `https://api.free.ai/v1` | **keyless**：匿名 GET /models 200，14 个模型，全部 `pricing.prompt/completion = "0"`、`context_length` 32768；匿名 POST /chat/completions 200 真出字：qwen3-8b 378ms、mistral 518ms、auto-fast 826ms、deepseek-r1 1037ms；带无效 key 同样 200（不校验 key）；无 RateLimit / Retry-After 响应头。网关端到端冒烟（仅 freeai 的临时 providers 文件）：`/v1/models` 200 返回 14+3 个模型，`freeai/qwen3-8b` chat 200 / 395ms / content `OK`，状态机标记 `healthy` | **`true`（已写入 providers.json，id=`freeai`）** | https://free.ai/api/ ；https://github.com/minecraftbefile-maker/free-ai-providers/blob/main/01-LLM-APIs.md ；https://freellmapihub.com/collections/openai-compatible |
+| Pollinations `/openai/v1` 路径变体 | `https://text.pollinations.ai/openai/v1` | **keyless**：chat 200，模型 `gpt-oss-20b` 真出字；带无效 key 也 200；`/models` 是假端点（返回 LLM 生成的说明文字，非 JSON 目录） | **不新增条目**：与现有 `pollinations`（`text.pollinations.ai/openai`）同一上游、共享同一匿名配额（4 req/min/IP），单开只会加剧 429；作为旧路径失效时的备用地址记录 | 同上（free-ai-providers 清单标注该路径） |
+| DeRouter | `https://api.derouter.app/v1` | **弱 keyless**：匿名 /models 200 列出 572 个模型；抽样 9 个只有 1 个（`coder3101/gemma-4-31B-it-heretic-TEE`）匿名 200（2.7s），主流 `:tee` 模型（`google/gemma-4-31b-it:tee`、`qwen/qwen3-30b-a3b-instruct-2507:tee`、`openai/gpt-oss-120b:tee`、`deepseek/deepseek-v4.1-flash-1214:tee` 等）返回 401「This model needs a key」；IP 级限流极紧（连续 3–4 个请求即 429「Retry in 2 s」） | **不新增，观察候选**：可用面只有 1 个 uncensored 模型 + 紧限流，不达「确实可用」标准 | https://derouter.app |
+| Khala（卡拉） | `https://api.khala.online/v1` | **not-keyless**：匿名 /models 与 chat 均 401；官网说明需注册后在控制台建 API Key（注册送 $1，按量计费）；社区帖里说的「免费」指 `/v1/models` 不扣额度 | **不新增** | https://khala.online/docs ；https://www.hvoyai.com/sites/khalaonline ；https://www.waikey.com/chinese/khala-api-relay-december-2026 |
+| Gonka Broker | `https://proxy.gonkabroker.com/v1` | **not-keyless**：/models 200（4 个模型），chat 401「Missing API key」 | **不新增** | https://freellmapihub.com/collections/openai-compatible |
+| GitHub Models | `https://models.github.ai/inference` | **not-keyless**：/models 返回的不是模型清单（需 GitHub token） | **不新增** | https://github.com/minecraftbefile-maker/free-ai-providers/blob/main/01-LLM-APIs.md |
+| mlvoca | `https://mlvoca.com/api/generate` | 非 OpenAI 协议（Ollama `/api/generate`），网关无对应适配器，未做 chat 校验 | **不新增（协议不兼容）** | https://mlvoca.github.io/free-llm-api/ |
+
+### 全部 57 个候选的 validate-source 实测记录
+
+verdict 三态：`keyless` 匿名真出字 / `limited` 匿名 429 / `not-keyless` 需鉴权或非真实生成；全程不带任何鉴权头。
+
+| # | base | verdict | 实测结果 |
+| --- | --- | --- | --- |
+| 1 | `https://proxy.gonkabroker.com/v1` | not-keyless | /models 200（4 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 2 | `https://apihub.agnes-ai.com/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 3 | `https://api.aionlabs.ai/v1` | not-keyless | /models 200（6 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 4 | `https://llm.chutes.ai/v1` | not-keyless | /models 200（42 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 5 | `https://glhf.chat/api/openai/v1` | not-keyless | /models 526；chat 526；/models 返回 526，无法枚举模型，也未指定 --model |
+| 6 | `https://api.axforge.ai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 7 | `https://api.clod.io/v1` | not-keyless | /models 200（81 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 8 | `https://api.derouter.app/v1` | keyless ✅ | keyless：匿名 chat 200，模型 `coder3101/gemma-4-31B-it-heretic-TEE`，有输出: "Pong! 🏓" |
+| 9 | `https://api.dl.new/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 10 | `https://api.flopmesh.com/v1` | not-keyless | /models 200（4 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 11 | `https://inferdex.dev/v1` | not-keyless | /models 200（316 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 12 | `https://inpherio.co.uk/v1` | not-keyless | /models 200（163 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 13 | `https://api.runcrate.ai/v1` | not-keyless | /models 200（113 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 14 | `https://vaaya.ai/api/llm/v1` | not-keyless | /models 200（345 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 15 | `https://api.exaone.ai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 16 | `https://api.b.ai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 17 | `https://api.tokenrouter.com/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 18 | `https://ai-gateway.vercel.sh/v1` | not-keyless | /models 200（571 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 19 | `https://models.github.ai/inference` | not-keyless | /models 200；chat 200；base 指向网站根路径而非 API 端点，/models 返回的不是模型清单 |
+| 20 | `https://api.khala.online/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 21 | `https://api.apichatgpt.org/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 22 | `https://api.linktoagi.com/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 23 | `https://text.pollinations.ai/openai/v1` | keyless ✅ | keyless：匿名 chat 200，模型 `gpt-oss-20b`，有输出: "Alive and kicking. How can I help you out today?" |
+| 24 | `https://api.berget.ai/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 25 | `https://api.bytez.com/models/v2/openai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 26 | `https://api.entrim.ai/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 27 | `https://api.experientiallabs.ai/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 28 | `https://api.inceptionlabs.ai/v1` | not-keyless | /models 200（4 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 29 | `https://api.lemonfox.ai/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 30 | `https://api.liquid.ai/openai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 31 | `https://api.meganova.ai/v1` | not-keyless | /models 200（167 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 32 | `https://api.moondream.ai/v1` | not-keyless | /models 200（1 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 33 | `https://api.morphllm.com/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 34 | `https://api.opentyphoon.ai/v1` | not-keyless | /models 200（7 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 35 | `https://api.platform.preferredai.jp/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 36 | `https://api.publicai.co/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 37 | `https://api.regolo.ai/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 38 | `https://api.sea-lion.ai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 39 | `https://api.upstage.ai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 40 | `https://gateway.vlm.run/openai` | not-keyless | /models 403；chat 403；/models 返回 403，无法枚举模型，也未指定 --model |
+| 41 | `https://inference.api.nscale.com/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 42 | `https://inference.baseten.co/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 43 | `https://inference.generativeai.us-chicago-1.oci.oraclecloud.com/openai/v1` | not-keyless | /models 404；chat 404；/models 返回 404，无法枚举模型，也未指定 --model |
+| 44 | `https://llm-gateway.assemblyai.com/v1` | not-keyless | /models 200（67 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 45 | `https://mixlayer.ai/v1` | not-keyless | /models 200（7 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 46 | `https://router.requesty.ai/v1` | not-keyless | /models 200（843 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 47 | `https://inference.hetzner.com/api/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 48 | `https://api.a4f.co/v1` | not-keyless | /models 521；chat 521；/models 返回 521，无法枚举模型，也未指定 --model |
+| 49 | `https://api.apibridge.io/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 50 | `https://api.free.ai/v1` | keyless ✅ | keyless：匿名 chat 200，模型 `auto`，有输出: "pong 🏓" |
+| 51 | `https://api.jarvisclaw.ai/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 52 | `https://api.kiosapi.id/v1` | not-keyless | /models 200（129 模型）；chat 401；chat 返回 401：需要鉴权，不是免鉴权来源 |
+| 53 | `https://api.llmfaucet.dev/v1` | not-keyless | /models -1；/models 返回 -1，无法枚举模型，也未指定 --model |
+| 54 | `https://api.vikasit.ai/v1` | not-keyless | /models 502；chat 502；/models 返回 502，无法枚举模型，也未指定 --model |
+| 55 | `https://api.y-api.bestvirtualgoods.com/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 56 | `https://spark-api-open.xf-yun.com/v1` | not-keyless | /models 401；chat 401；/models 返回 401，无法枚举模型，也未指定 --model |
+| 57 | `https://plamo.preferredai.jp/api` | not-keyless | /models 200；chat 200；常见模型名均无法匿名调用（试过 gpt-4o-mini, gpt-3.5-turbo, gpt-4o, deepseek-chat, qwen-turbo） |
+
+备注：
+- 「网络错误/无法连接」（status -1）的条目多为 DNS 失败或连接被拒（可能限制中国出口 IP 或已下线），无法在当前网络环境给出最终结论，不代表一定需要 key。
+- 所有 not-keyless 的候选未写入 `snapshots/rejected.json`（该文件由 CI 机器提交线维护，按约束不碰）。
+- `discover-community.mjs` 的 38 条原始片段里含反引号残留（如 `` https://api.khala.online/v1` ``），为问题 L7 的现场样本。
+
+### 新增来源的验证与提交
+
+- 新增 `freeai` 后重跑测试：`test-gate.mjs` 13/13、`test_protocols.mjs` 18/18（测试使用独立临时 providers 文件，不受影响）
+- 相关 commit（`maintenance/immediate-tier`，追加并 push 到同一 PR #1）：
+  - `feat(providers): 新增 freeai 来源（api.free.ai/v1，14 个免费模型，keyless 实测）`
+  - `docs(report): 新增「新来源清单」小节（57 个候选实测记录）`
+  - `chore(discover): 本地三条 discover 线候选池快照（2027-01-01）`
+- README 同步：来源表新增 `freeai` 行；截稿口径改为 2027-01-01：7 个启用来源、57 个免费模型
