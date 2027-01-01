@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/node-%3E%3D20-green.svg" alt="Node 20+">
   <img src="https://img.shields.io/badge/platform-Windows%20%2F%20Linux%20%2F%20macOS-lightgrey.svg" alt="平台">
   <img src="https://img.shields.io/badge/API-OpenAI%20%2F%20Anthropic%20%2F%20Responses-blue.svg" alt="协议">
+  <img src="https://img.shields.io/github/v/release/saya-ch/keyless-llm?display_name=tag" alt="Release">
 </p>
 
 <p align="center">
@@ -258,8 +259,11 @@ curl http://127.0.0.1:8788/v1/chat/completions \
 | `tools-check.yml`  | 每周一 UTC 5:00 + 手动              | 实测 auto 池候选的工具调用能力，自动提交 `snapshots/tools.json`；`tools_rejected` 与连续 3 轮 `model_missing` 的模型自动开修订 issue（同标题去重，只开 issue 不自动改） |
 | `test-opencode.yml` | 手动                              | 实测 OpenCode 免费车道（`scripts/test-opencode.mjs`） |
 | `test.yml`         | push（master/main）+ 任意 PR       | 离线测试：`node --check server.mjs` + `test-gate.mjs` + `test_protocols.mjs`（mock 上游，零额度） |
+| `prune.yml`        | 每月 1 日 UTC 6:00 + 手动          | staticModels 自动修剪：连续 4 轮（周检）`model_missing` 的模型自动开「修剪 PR」——从 `providers.json` 摘除并逐条附证据链接，**不自动合并**（同分支去重） |
+| `digest.yml`       | 每周一 UTC 6:00 + 手动              | 把三条 discover 线 + probe + tools 的最新快照汇总成一条周报 issue（标题带日期，天然按周去重），替代逐 commit 复核 |
+| `release.yml`      | 手动（输入 vX.Y.Z 版本号，在 master 上触发） | 打 `v*` tag + 创建 GitHub Release（附 launch.ps1 下载即用说明） |
 
-全部 workflow 都带失败告警：任何一步失败时 `if: failure()` 步骤自动开 issue（标题 `[CI] <workflow> 失败：run <run_id>（job <job>）`，正文带触发事件与日志链接），各 workflow 的 `permissions` 均已声明 `issues: write`。probe / tools-check 的处置与修订 issue 按「同标题 open issue」去重，同一个问题只开一个、不会每天重复开。
+全部 workflow 都带失败告警：任何一步失败时 `if: failure()` 步骤自动开 issue（标题 `[CI] <workflow> 失败：run <run_id>（job <job>）`，正文带触发事件与日志链接），各 workflow 的 `permissions` 均已声明 `issues: write`。probe / tools-check 的处置与修订 issue、prune 的修剪 PR、digest 的周报均按「同标题 open issue / 同分支」去重，同一个问题只开一个、不会每天重复开。
 
 ### 用法
 
@@ -459,6 +463,8 @@ keyless-llm/
 │   ├── discover-community.mjs # 社区动态产出候选
 │   ├── check-stale-sources.mjs # suggestDead 来源 → 处置 issue 清单（probe.yml 调）
 │   ├── check-tools-drift.mjs  # tools 漂移 → 修订 issue 清单（tools-check.yml 调）
+│   ├── prune-missing-models.mjs # 连续多轮 model_missing 的模型 → 修剪 PR（prune.yml 调）
+│   ├── weekly-digest.mjs      # 每周快照汇总 → 周报 issue（digest.yml 调）
 │   ├── mock-upstream.mjs      # 离线测试用的假上游
 │   ├── test-gate.mjs          # 并发闸状态机测试
 │   ├── test_protocols.mjs     # 协议自检
@@ -499,6 +505,8 @@ keyless-llm/
 | `KEYLESS_CD429` / `KEYLESS_CD403` | 600 / 3600       | 限流/封禁冷却秒数         |
 | `KEYLESS_ATTEMPTS`                | 2                | 单请求最大尝试次数（含首次）    |
 | `KEYLESS_UA`                      | keyless-llm/1.0  | 向上游发送的 User-Agent |
+| `KEYLESS_LOG_MAX_BYTES`           | 10485760         | 单个日志文件超过此字节数即轮转（跨天也会轮转） |
+| `KEYLESS_LOG_KEEP`                | 7                | 轮转历史每类保留的份数 |
 
 auto 相关的 `KEYLESS_AUTO_*` 见 [auto 模型](#auto-模型自动调度失败自动换模型)一节。
 
@@ -524,6 +532,16 @@ auto 相关的 `KEYLESS_AUTO_*` 见 [auto 模型](#auto-模型自动调度失败
 | OpenCode 里模型 403 / 找不到                 | model id 里带了斜杠，见[客户端](#客户端)那节            |
 | 端口被占用                                  | 启动器会接管本项目的旧实例；占用者是别的程序时用 `-Port` 换端口     |
 | 控制台打不开                                  | 网关进程没起来，看 `logs/proxy.log`               |
+
+服务器侧观测：日志是 JSON 行，轮转只是换文件名（`logs/proxy.log.<日期>.<序号>`，单文件默认 10MB 或跨天即轮转，每类保留 7 份），格式不变，直接 jq：
+
+```bash
+# warn 消息频次排行（IP 被限流、上游 5xx 一眼可见）
+jq -r 'select(.level=="warn") | .msg' logs/proxy.log | sort | uniq -c | sort -rn
+
+# 失败请求按状态码统计（requests.log 只记元信息，不记请求内容）
+jq -r 'select(.status>=400) | .status' logs/requests.log | sort | uniq -c | sort -rn
+```
 
 ## 卸载
 

@@ -178,10 +178,10 @@
 8. ✅ **已实施（2027-01-01，分支 maintenance/short-term）** 加一个轻量 `test.yml`（或并入 probe.yml）：`node --check server.mjs` + 两个测试文件。
 
 ### 中期（节奏性维护）
-9. staticModels 自动修剪：probe 连续 K 轮 model_missing 的模型从 staticModels 摘除，做成每月一次的「修剪 PR」。
-10. 日志轮转 + 服务器侧观测：proxy.log 已是结构化 JSON 行，不需要任何埋点即可直接分析（例：`jq -r 'select(.level=="warn") | .msg' logs/proxy.log | sort | uniq -c | sort -rn`）——符合「用量观测走服务器侧」的既有口径；README 故障排查节可补两条 jq 命令。
-11. 发布流程：目前 master 直接可用，无 tag/release；建议每次大改打 `v*` tag + GitHub Release（README 徽章带版本），让「launch.ps1 下载即用」有稳定锚点。
-12. 每周 digest：把三条 discover 线 + probe + tools 的快照汇总成一条周报 issue（git log 已经全是机器提交，人只看 digest），替代逐 commit 复核。
+9. ✅ **已实施（2027-01-01，分支 maintenance/mid-term）** staticModels 自动修剪：连续 K 轮 model_missing 的模型从 staticModels 摘除，做成每月一次的「修剪 PR」。——落地为 prune.yml（每月 1 日 UTC 6:00 + 手动）+ scripts/prune-missing-models.mjs，K=4（KEYLESS_PRUNE_MISSING_K 可调），PR 逐条附证据链接、不自动合并。
+10. ✅ **已实施（2027-01-01，分支 maintenance/mid-term）** 日志轮转 + 服务器侧观测：server.mjs 的 proxy.log / requests.log 按天 + 按大小轮转（默认 10MB，保留 7 份，`KEYLESS_LOG_MAX_BYTES` / `KEYLESS_LOG_KEEP` 可调），JSON 行格式不变；README 故障排查节已补两条可直接粘贴的 jq 命令。
+11. ✅ **已实施（2027-01-01，分支 maintenance/mid-term）** 发布流程：新增 release.yml（workflow_dispatch 手动触发，输入 vX.Y.Z）——校验版本号 → 打 `v*` tag → 创建 GitHub Release（附 launch.ps1 下载即用说明）；README 徽章加 release 版本。首次 tag 待本 PR 合并后在 master 上触发，分支上未打 tag。
+12. ✅ **已实施（2027-01-01，分支 maintenance/mid-term）** 每周 digest：新增 digest.yml（每周一 UTC 6:00 + 手动）+ scripts/weekly-digest.mjs，把三条 discover 线 + probe + tools 的最新快照汇总成一条周报 issue（标题带日期），替代逐 commit 复核。
 
 ---
 
@@ -353,3 +353,32 @@ verdict 三态：`keyless` 匿名真出字 / `limited` 匿名 429 / `not-keyless
 - check-stale-sources 对当前快照输出 0 项（无 suggestDead 来源，符合现状）；合成快照实测：suggestDead+failStreak 5 → 出 1 项、failStreak 2 → 不出、5→9 标题不变。
 - probe-tools missingStreak 实测（404 stub 上游）：两轮 1→2，恢复后归零；check-tools-drift K=2 触发 / K=3 不触发。
 - 去重逻辑实测：同标题 open issue 跳过、新标题走 gh issue create。验证中真实 gh 被调到，在仓库误建了测试 issue #2，已立即删除（`gh issue list --state all` 为空）。
+
+---
+
+## 执行记录（2027-01-01，「中期」档已实施）
+
+分支 `maintenance/mid-term`（自 origin/master f744243 切出——短期档 PR #3 合并（7a602e9）之后快照机器人又推了 f744243，取最新），逐项提交。
+
+| 提交 | 内容 |
+| --- | --- |
+| feat(prune) 9 | scripts/prune-missing-models.mjs + 新增 prune.yml（每月 1 日 UTC 6:00 + 手动）：连续 4 轮（周检，KEYLESS_PRUNE_MISSING_K 可调）model_missing 的模型自动开「修剪 PR」；providers.json **按行手术式删除**（小对象单行内联风格不重排，尾元素删除后补平逗号，JSON.parse 自检后才落盘），PR 逐条附证据链接与巡检 run 链接；同分支去重；**不自动合并** |
+| feat(logs) 10 | server.mjs 日志轮转：proxy.log / requests.log 跨 UTC 天或单文件写满 `KEYLESS_LOG_MAX_BYTES`（默认 10MB）时重命名为 `<name>.<内容所属日期>.<序号>`，每类保留 `KEYLESS_LOG_KEEP`（默认 7）份；改用同步追加（appendFileSync）消除 rename 与异步写缓冲的竞争；JSON 行格式与 log/logReq 调用方零改动；README 故障排查节补两条可直接粘贴的 jq 观测命令 |
+| ci(release) 11 | 新增 release.yml（workflow_dispatch，输入 vX.Y.Z）：校验版本号格式与 tag 不存在 → 打 tag 推 origin → 创建 GitHub Release（附 launch.ps1 下载即用说明）；README 徽章加 release 版本；**首次 tag 待本 PR 合并后在 master 上由协调者触发**，分支上未打 tag |
+| ci(digest) 12 | 新增 digest.yml（每周一 UTC 6:00 + 手动）+ scripts/weekly-digest.mjs：status / tools / 三份 candidates / rejected / providers.json 汇总成周报 issue（各来源健康度表、tools 判定分布与问题模型、候选池与本周新增被拒候选、处置记录），标题带日期天然去重 |
+| docs 5/6 | README workflow 表补齐 11 行并程序化自查；本节 + §五中期四项标记已实施 |
+
+**设计要点**：
+- 修剪的 missingStreak 复用短期档在 probe-tools.mjs 加的逐轮累计（tools-check 每周一跑一轮，+1/轮、任意成功归零），月检时单位是「周」；streak 数据不足的旧快照（无 missingStreak 字段）按 0 处理，不会误删。
+- prune 对 providers.json 做文本手术而非 JSON 重排：定位来源块 → staticModels 数组 → 按行删条目（字符串与 {id,...} 对象都认得）→ 尾元素删除后补平前一行逗号 → JSON.parse 自检后落盘，diff 只含被删行与逗号修正。
+- 日志轮转用 statSync 的 mtime 判断文件内容所属日期（跨进程重启也正确），不依赖进程内存状态；同步追加写入量小（每请求 1–2 行），可接受。
+- release.yml 在 PR 里只交付机制与文档；具体 Release 的创建是 master 上的手动动作。
+
+**验证结果（2027-01-01，本地）**：
+- 11 个 workflow YAML 全部可解析；全部 run 块 `bash -n` 语法检查通过。
+- `node --check server.mjs` 通过；test-gate **13/13**；test_protocols **18/18**（mock 序列复刻，改动后无回归）。
+- 日志轮转实测：`KEYLESS_LOG_MAX_BYTES=300`、`KEEP=2` 打 10 个请求 → proxy.log / requests.log 各自轮转、保留数不超限、所有行 JSON 有效。
+- prune 实测：当前快照 dry-run 0 命中（missingStreak 刚开始累计，符合预期）；合成快照 dry-run 命中 streak 5/4、正确排除 streak 2；--apply 对真实 providers.json 手术式摘除 2 个模型（含尾元素场景），diff 仅 4 行、JSON 有效。
+- weekly-digest 对当前快照产出 3648 字符周报（7 来源健康度表、tools 判定分布、候选池统计与本周新增被拒候选）。
+- README↔workflows 程序化自查：表列 workflow 名与 11 个 yml 集合一致，触发方式（cron/push/PR/手动）逐项核对一致，11/11 带失败告警与 `issues: write`。
+- 未打 tag、未开 Release、未动仓库设置。

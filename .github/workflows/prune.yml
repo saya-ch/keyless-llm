@@ -1,0 +1,71 @@
+name: prune
+
+# staticModels 自动修剪：连续 K=4 轮（周检）model_missing 的模型自动开「修剪 PR」
+# 链路：probe-tools.mjs 逐轮累计 missingStreak → scripts/prune-missing-models.mjs 摘除并生成证据
+#       → 自动开 PR；只开不合并，人工确认模型确实下线后手动合并。
+# 判定阈值：KEYLESS_PRUNE_MISSING_K（默认 4）；同分支去重，已有 open PR 就跳过。
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # 每月 1 日 UTC 6:00（tools-check 周一 5:00 之后，用最新快照）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: prune
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: dry-run 找出连续 K 轮 model_missing 的模型
+        run: node scripts/prune-missing-models.mjs --report /tmp/prune.json
+
+      - name: 开修剪 PR（同分支去重，不自动合并）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/prune.json","utf8")).count)')
+          if [ "$COUNT" = "0" ]; then
+            echo "没有需要修剪的模型，收工"
+            exit 0
+          fi
+          BR="prune/staticModels-$(date -u +%Y-%m-%d)"
+          if gh pr list --state open --head "$BR" --json number --jq 'length' | grep -qv '^0$'; then
+            echo "修剪 PR 已存在（$BR），跳过"
+            exit 0
+          fi
+          node scripts/prune-missing-models.mjs --apply --report /tmp/prune.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add providers.json
+          git commit -m "chore(prune): 摘除连续多轮 model_missing 的模型（tools.json $(date -u +%F)）"
+          git push origin "$BR"
+          node -e 'require("fs").writeFileSync("/tmp/prune-body.md", JSON.parse(require("fs").readFileSync("/tmp/prune.json","utf8")).markdown)'
+          gh pr create \
+            --title "[prune] 修剪 staticModels：摘除连续多轮 model_missing 的模型" \
+            --body-file /tmp/prune-body.md \
+            --base master \
+            --head "$BR"
+
+      - name: 失败时开 issue 告警
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "[CI] ${{ github.workflow }} 失败：run ${{ github.run_id }}（job ${{ github.job }}）" \
+            --body "workflow ${{ github.workflow }} 的 run ${{ github.run_id }} 失败（job ${{ github.job }}，事件 ${{ github.event_name }}，ref ${{ github.ref_name }}）。日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
