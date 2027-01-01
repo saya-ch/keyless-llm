@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T11:25:26.004Z",
+  "generatedAt": "2027-01-01T13:27:15.038Z",
   "env": "ci",
   "summary": {
-    "providers": 9,
-    "freeModels": 53,
-    "healthy": 25,
-    "limited": 9,
+    "providers": 7,
+    "freeModels": 57,
+    "healthy": 38,
+    "limited": 5,
     "blocked": 0,
-    "failed": 19
+    "failed": 14
   },
   "providers": [
     {
@@ -32,9 +32,9 @@
         },
         {
           "model": "prime-intellect/intellect-4:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Provider returned error"
         },
         {
           "model": "~recursive/flint-latest:free",
@@ -62,9 +62,9 @@
         },
         {
           "model": "particle-ai/particle-1:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
@@ -187,8 +187,8 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 4,
-      "limited": 0,
+      "ok": 3,
+      "limited": 1,
       "blocked": 0,
       "failed": 0,
       "models": [
@@ -212,9 +212,9 @@
         },
         {
           "model": "nvidia/mistral-nemotron",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         }
       ],
       "failStreak": 0,
@@ -323,30 +323,6 @@
       "suggestDead": false
     },
     {
-      "id": "chat",
-      "label": "ch.at",
-      "enabled": true,
-      "base": "https://ch.at/v1",
-      "rate": "公平使用，未公开限额",
-      "modelsError": "",
-      "modelsFound": 1,
-      "freeModels": 1,
-      "ok": 0,
-      "limited": 1,
-      "blocked": 0,
-      "failed": 0,
-      "models": [
-        {
-          "model": "gpt-4o-mini",
-          "status": 500,
-          "state": "limited",
-          "error": ""
-        }
-      ],
-      "failStreak": 23,
-      "suggestDead": true
-    },
-    {
       "id": "llm7",
       "label": "LLM7.io",
       "enabled": true,
@@ -401,94 +377,106 @@
       "suggestDead": false
     },
     {
-      "id": "opencode",
-      "label": "OpenCode Zen",
+      "id": "freeai",
+      "label": "Free.ai",
       "enabled": true,
-      "base": "https://opencode.ai/inference/openai/v1",
-      "rate": "匿名免费车道：需模拟官方客户端指纹（UA/session/工具集），免费额度按 project × 出口 IP 记账，用尽返回 429",
+      "base": "https://api.free.ai/v1",
+      "rate": "未公开（无 RateLimit / Retry-After 响应头；2027-01-01 实测连续请求均 200）",
       "modelsError": "",
-      "modelsFound": 7,
-      "freeModels": 7,
-      "ok": 0,
-      "limited": 4,
-      "blocked": 0,
-      "failed": 3,
-      "models": [
-        {
-          "model": "deepseek-v4.1-flash-free",
-          "status": 429,
-          "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
-        },
-        {
-          "model": "glm-5.3-flash-free",
-          "status": 400,
-          "state": "unknown",
-          "error": "Upstream request failed: Model is unavailable."
-        },
-        {
-          "model": "mimo-v2.6-flash-free",
-          "status": 429,
-          "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
-        },
-        {
-          "model": "nemotron-3.5-super-vl-free",
-          "status": 429,
-          "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
-        },
-        {
-          "model": "nemotron-3.5-lightning-free",
-          "status": 429,
-          "state": "limited",
-          "error": "Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go?utm_source=gateway&utm_medium=refusal&utm_campaign=free-limit"
-        },
-        {
-          "model": "beam-free",
-          "status": 400,
-          "state": "unknown",
-          "error": "Upstream request failed: Model is unavailable."
-        },
-        {
-          "model": "flint-40b-free",
-          "status": 400,
-          "state": "unknown",
-          "error": "Upstream request failed: Model is unavailable."
-        }
-      ],
-      "failStreak": 60,
-      "suggestDead": true
-    },
-    {
-      "id": "aihorde",
-      "label": "AI Horde",
-      "enabled": true,
-      "base": "https://aihorde.net/api/v2",
-      "rate": "公开匿名 key（0000000000），社区众包算力；排队 0~40+，生成通常 3~10s",
-      "modelsError": "",
-      "modelsFound": 2,
-      "freeModels": 2,
-      "ok": 0,
+      "modelsFound": 14,
+      "freeModels": 14,
+      "ok": 14,
       "limited": 0,
       "blocked": 0,
-      "failed": 2,
+      "failed": 0,
       "models": [
         {
-          "model": "wicked-tutu-26b-w8a16",
-          "status": 404,
-          "state": "unknown",
+          "model": "auto",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
-          "model": "koboldcpp/gemma-4-31B-it-heretic",
-          "status": 404,
-          "state": "unknown",
+          "model": "auto-coding",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "auto-reasoning",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "auto-fast",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "auto-chat",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "qwen7b",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "qwen3-8b",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "qwen-coder",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "qwen3-coder",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "mistral",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "qwen-vl",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "qwen25-vl",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "deepseek-r1",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
+          "model": "deepseek-r1-7b",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         }
       ],
-      "failStreak": 68,
-      "suggestDead": true
+      "failStreak": 0,
+      "suggestDead": false
     }
   ]
 }
