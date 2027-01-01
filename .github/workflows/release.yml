@@ -1,0 +1,77 @@
+name: release
+
+# 发布流程：手动触发（workflow_dispatch），输入 vX.Y.Z 版本号
+# → 打 tag 推到 origin → 创建 GitHub Release（附 launch.ps1 下载即用说明）
+# 注意：workflow 应在 master 上触发（Actions 页面选 release → Run workflow → 输入版本号）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（v 开头，如 v1.0.0）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验版本号并打 tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          echo "$VERSION" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' || {
+            echo "::error::版本号必须是 vX.Y.Z 形式（收到：$VERSION）"; exit 1
+          }
+          if git ls-remote --tags origin "refs/tags/$VERSION" | grep -q "refs/tags/$VERSION"; then
+            echo "::error::tag $VERSION 已存在，换一个版本号"; exit 1
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$VERSION"
+          git push origin "$VERSION"
+          echo "tag $VERSION 已推送"
+
+      - name: 创建 GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          cat > /tmp/release-notes.md <<EOF
+          ## 下载即用（Windows 10/11）
+
+          1. 在下方 **Assets** 下载 Source code (zip) 并解压（或 \`git clone https://github.com/${{ github.repository }}\` 后 \`git checkout $VERSION\`）
+          2. 本机需要 Node.js 20+（无其它依赖，不需要任何 API key）
+          3. 双击或在 PowerShell 里运行 \`./launch.ps1\`——启动网关并自动打开 Web 控制台（http://127.0.0.1:8788/）
+          4. 客户端把 base_url 指到 \`http://127.0.0.1:8788/v1\`、model 用 \`auto\` 即可；密钥用出厂默认值（见控制台「接入」区）
+
+          ## 数据锚点
+
+          - 本版本来源健康度快照：[snapshots/status.json](https://github.com/${{ github.repository }}/blob/$VERSION/snapshots/status.json)
+          - 完整变更见 [commit 列表](https://github.com/${{ github.repository }}/commits/$VERSION)
+          EOF
+          gh release create "$VERSION" \
+            --title "$VERSION" \
+            --latest \
+            --notes-file /tmp/release-notes.md
+
+      - name: 失败时开 issue 告警
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "[CI] ${{ github.workflow }} 失败：run ${{ github.run_id }}（job ${{ github.job }}）" \
+            --body "workflow ${{ github.workflow }} 的 run ${{ github.run_id }} 失败（job ${{ github.job }}，事件 ${{ github.event_name }}，ref ${{ github.ref_name }}）。日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
