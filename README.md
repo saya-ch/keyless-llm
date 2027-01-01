@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT">
-  <img src="https://img.shields.io/badge/node-%3E%3D22-green.svg" alt="Node 22+">
+  <img src="https://img.shields.io/badge/node-%3E%3D20-green.svg" alt="Node 20+">
   <img src="https://img.shields.io/badge/platform-Windows%20%2F%20Linux%20%2F%20macOS-lightgrey.svg" alt="平台">
   <img src="https://img.shields.io/badge/API-OpenAI%20%2F%20Anthropic%20%2F%20Responses-blue.svg" alt="协议">
 </p>
@@ -35,7 +35,7 @@
 
 ## 快速开始
 
-需要 Windows 10/11、PowerShell 5.1+、Node.js 22+。两条命令跑起来：
+需要 Windows 10/11、PowerShell 5.1+、Node.js 20+。两条命令跑起来：
 
 ```powershell
 cd C:\workspace\keyless-llm
@@ -53,7 +53,7 @@ node server.mjs            # 只跑网关，不自动开浏览器
 桌面快捷方式：
 
 ```powershell
-python scripts/make_lnk.py   # 生成 C:\Users\<你>\Desktop\keyless-llm.lnk
+python scripts/make_lnk.py   # 生成桌面 keyless-llm.lnk（脚本依赖作者机器已有的 .lnk 作模板，换机器需先改脚本顶部 TEMPLATE/输出路径）
 ```
 
 ## 为什么做这个
@@ -70,7 +70,7 @@ python scripts/make_lnk.py   # 生成 C:\Users\<你>\Desktop\keyless-llm.lnk
 | ch.at        | `ch.at/v1`                    | 1    | 公平使用，未公开限额 |
 | LLM7.io      | `api.llm7.io/v1`              | 5    | 匿名 10 次/分钟 |
 
-合计 **7 个启用来源**，免费模型 30+ 个，其中 beam-free、nemotron-3-nano 等支持 1M 上下文。这些模型是 `gpt-oss`、`nemotron`、`beam-free`、`north-mini-code` 这类开源权重模型，跑在 NVIDIA、Poolside、Cohere 等基础设施上。另有 2 个来源（pollinations-gen、opencode）停用观察中，见[来源](#来源)。
+启用来源与免费模型数随上游可用性动态变化，不写死数字——每日探测快照 `snapshots/status.json` 是唯一事实来源（截稿口径 2027-01-01：7 个启用来源、57 个免费模型）。其中 nemotron-3-nano 等支持 1M 上下文。这些模型是 `gpt-oss`、`nemotron` 这类开源权重模型，跑在 NVIDIA、Poolside、Cohere 等基础设施上。另有 4 个来源停用观察中（pollinations-gen、opencode、chat、aihorde，2026-12-31 处置），见[来源](#来源)。
 
 问题在于它们不能直接拼在一起用：
 
@@ -144,11 +144,12 @@ API Key 填 `sk-keyless-local`（本地自设，仅用于挡本机其它程序�
 | `blockrun`     | `blockrun.ai/api/v1`          | id 以 `nvidia/` 开头     | 免费容量经常打满，返回 503         |
 | `ovh`          | `oai.endpoints.kepler.ai.cloud.ovh.net/v1` | `staticModels` 手工收录 | 2 req/min/IP/模型，匿名层，欧盟节点。只收对话模型——embedding/TTS/内容安全分类器一律不收 |
 | `vireonix`     | `vireonix.ai/v1`              | `staticModels` 手工收录 | 免 key 免账号，唯一模型 `auto`（1M ctx 路由），20M 入/200K 出 tokens 每小时每 IP |
-| `chat`         | `ch.at/v1`                    | `staticModels` 手工收录 | 免 key OpenAI 兼容代理，接受任意模型名；`/models` 是假的（把请求也当聊天），只能静态声明 |
+| `chat`         | `ch.at/v1`                    | `staticModels` 手工收录 | **已停用**（2026-12-31：连续 22 轮无可用模型）。免 key OpenAI 兼容代理，接受任意模型名；`/models` 是假的（把请求也当聊天），只能静态声明 |
 | `llm7`         | `api.llm7.io/v1`              | `tier == "turbo"`      | 免 key 免账号，匿名 10 req/min；仅 turbo 集 5 个模型可用，pro 集需付费 token |
-| `aihorde`      | `aihorde.net/api/v2`          | `staticModels` 手工收录 | **公开匿名 key**（`0000000000`），社区众包算力；非 OpenAI 兼容，网关适配异步提交+轮询，仅非流式 |
+| `freeai`       | `api.free.ai/v1`              | 全部（`pricing` 均为 0） | 免 key 免账号，14 个模型（qwen/mistral/deepseek 系 + auto 路由，32K ctx）；无公开限速数字，2027-01-01 实测连续请求均 200 |
+| `aihorde`      | `aihorde.net/api/v2`          | `staticModels` 手工收录 | **已停用**（2026-12-31：连续 67 轮无可用模型）。**公开匿名 key**（`0000000000`），社区众包算力；非 OpenAI 兼容，网关适配异步提交+轮询，仅非流式 |
 | `pollinations-gen` | `gen.pollinations.ai/v1`  | 全部                    | **已停用**：匿名额度极小，耗尽后 401，恢复前不启用 |
-| `opencode`     | `opencode.ai/inference/openai/v1` | id 含 `-free`     | 匿名免费车道，需模拟官方客户端指纹（UA / session / 官方工具集 / 系统提示）；移植自 dsh-our-free-model，见 [接入笔记](docs/opencode-free-lane.md) |
+| `opencode`     | `opencode.ai/inference/openai/v1` | id 含 `-free`     | **已停用**（2026-12-31：连续 59 轮无可用模型）。匿名免费车道，需模拟官方客户端指纹（UA / session / 官方工具集 / 系统提示）；移植自 dsh-our-free-model，见 [接入笔记](docs/opencode-free-lane.md) |
 
 各来源的免费模型 id 规则完全不同（`:free` 后缀 / `tier` 字段 / 自由价），所以用 `freeRule` 区分，不要硬编码模型名。
 
@@ -251,6 +252,8 @@ curl http://127.0.0.1:8788/v1/chat/completions \
 | ------------------ | --------------------------------- | -------------------------------------- |
 | `probe.yml`        | 每日 UTC 3:17 + 改 `providers.json` 时        | 探测全部来源，自动提交 `snapshots/status.json` |
 | `discover.yml`     | 每日 UTC 4:23（**零配置**）   | agent 搜索新来源 → 候选清单 → 实测        |
+| `discover-aggregators.yml` | 每日 UTC 6:17         | 抓 GitHub 上人工维护的免费 LLM API 聚合清单 → 候选 → 实测 |
+| `discover-community.yml` | 每日 UTC 7:17           | 社区动态（Reddit / HN / V2EX / GitHub）→ agent 初筛 → 候选 → 实测 |
 | `validate-source.yml` | 改动 `providers.json` 的 PR        | **硬门禁**：新增来源必须通过免鉴权实测，不通过就 fail |
 | `tools-check.yml`  | 每周一 UTC 5:00 + 手动              | 实测 auto 池候选的工具调用能力，自动提交 `snapshots/tools.json` |
 
@@ -363,7 +366,7 @@ nemotron-3.5-lightning:free  → kilo/nvidia/nemotron-3.5-lightning:free
 
 ## Web 控制台
 
-启动器把网关拉起来后自动在浏览器打开 `http://127.0.0.1:8788/`（端口可改）。单文件前端，没有构建步骤、没有 CDN 依赖——动效库（GSAP）和页面一起放在 `web/vendor/`，断网也照常打开。
+启动器把网关拉起来后自动在浏览器打开 `http://127.0.0.1:8788/`（端口可改）。单文件前端，没有构建步骤——动效库（GSAP）随仓库分发放在 `web/vendor/`，不走 CDN，断网也照常打开；唯一的外链是标题字体的 Google Fonts（异步加载，加载不到就回退系统字体，不影响功能）。
 
 ![控制台](docs/console.png)
 
@@ -400,7 +403,7 @@ nemotron-3.5-lightning:free  → kilo/nvidia/nemotron-3.5-lightning:free
 
 页面不写死任何统计口径——所有数字都来自 `/v1/status`，跟 API 行为一致。
 
-**探测是被动的，默认零成本**。免费来源的配额按请求数计，主动探测本身就在烧额度（31 个模型 × 每 30 分钟 ≈ 62 次/小时，Kilo 的 200/h 配额三分之一就没了）。所以：
+**探测是被动的，默认零成本**。免费来源的配额按请求数计，主动探测本身就在烧额度（几十个免费模型 × 每 30 分钟就是几十次请求，按 Kilo 的 200/h 配额很快见底）。所以：
 
 | 状态 | 怎么来的 |
 | --- | --- |
@@ -500,7 +503,7 @@ auto 相关的 `KEYLESS_AUTO_*` 见 [auto 模型](#auto-模型自动调度失败
 | 返回 `401 invalid api key`               | 客户端没带或带错了密钥，正确值见控制台「接入」区                         |
 | 控制台显示「无 Key」                             | 设了 `KEYLESS_KEY=""` 关掉了鉴权，本机任何程序都能调           |
 | 控制台显示「连接失败」                              | 网关进程没起来，看 `logs/proxy.log`               |
-| 控制台首屏数字是 `0 / 31`                       | 还没发生过真实请求，`实测可用` 为 0 属正常；auto 照样能调度    |
+| 控制台首屏数字是 `0 / N`                       | 还没发生过真实请求，`实测可用` 为 0 属正常；auto 照样能调度    |
 | 某模型状态是「限流」+ 倒计时                          | 收到 429 进入冷却，倒计时结束自动回到候选池                  |
 | 请求返回 `Sign up for free to continue...` | 该来源的匿名请求次数配额用尽，等下一个窗口                    |
 | 返回 `503 ResourceExhausted`             | BlockRun 免费容量被打满，自动转移到别的来源               |

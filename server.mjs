@@ -40,7 +40,6 @@ const CFG = {
   probeOnStart: int(env("PROBE_ON_START", 0), 0), // 1=启动时探一轮（会消耗额度）
   modelsRefresh: int(env("MODELS_TTL", 1800), 1800),
   logDir: env("LOGDIR", path.join(__dirname, "logs")),
-  catalogPath: env("CATALOG", path.join(__dirname, "models.catalog.json")),
   providersPath: env("PROVIDERS", path.join(__dirname, "providers.json")),
   maxAttempts: int(env("ATTEMPTS", 2), 2),       // 含首次，最多转移次数
   // ── auto 伪模型 ────────────────────────────────────────────────
@@ -63,9 +62,6 @@ const CFG = {
   autoBudget: int(env("AUTO_BUDGET", 45000), 45000),     // auto 模式整个请求的时间预算
 };
 function int(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
-
-// 无 -free 后缀但标价为 0 的模型（内嵌目录 cost=0）
-const FREE_NOSUFFIX = new Set(["big-pickle", "beam-free", "grok-code"]);
 
 // ── 模型目录与状态 ────────────────────────────────────────────────
 let providers = [];                     // [{id,label,base,rate,freeRule,...}]
@@ -186,7 +182,8 @@ async function refreshModels(force = false) {
   for (const p of providers.filter((x) => x.enabled)) {
     if (p.discover === false) continue; // 只认 staticModels（如 BlockRun 免费/付费混在同一 /models 里）
     try {
-      const res = await fetch(p.base + p.modelsPath, { headers: { "User-Agent": CFG.ua } });
+      // /models 拉取限时 10s：一个挂死的上游不能把 /v1/models（会 await 本函数）拖到 undici 默认超时
+      const res = await fetch(p.base + p.modelsPath, { headers: { "User-Agent": CFG.ua }, signal: AbortSignal.timeout(10000) });
       if (!res.ok) throw new Error(`models ${res.status}`);
       const j = await res.json();
       for (const m of listModels(j)) {
@@ -274,9 +271,13 @@ function pickModel(requested) {
 
   // 需要转移：同来源优先（通常限流按来源计），再跨来源
   const hitPid = hit ? registry.get(hit).pid : (requested && requested.includes("/") ? requested.split("/")[0] : null);
+  // 转移目标按 scoreModel 健康度评分排序（与 auto 调度同一套评分）：
+  // 优先实测 healthy，其次 unknown，避免把最后一次尝试烧在从未验证的模型上；
+  // 空闲时长仍计分，保留「不反复消耗同一个模型」的轮转效果。
+  // 旧实现按 lastUsedAt 排序，前面有流量时会先选中未验证模型（test_protocols 可复现）。
   const ordered = freeKeys()
     .filter(available)
-    .sort((a, b) => ensureState(a).lastUsedAt - ensureState(b).lastUsedAt);
+    .sort((a, b) => scoreModel(b) - scoreModel(a));
   const samePid = hitPid ? ordered.filter((k) => registry.get(k).pid === hitPid) : [];
   const chosen = samePid[0] || ordered[0] || null;
 
@@ -377,10 +378,12 @@ async function probeModel(key) {
   const p = e && providerOf(key);
   if (!p) { markResult(key, -1, "no provider"); return -1; }
   try {
+    // 轻探测同样限时 10s：卡住的探测会占住 probing 标志，让后续 /v1/probe 全部 busy
     const res = await fetch(`${p.base}/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "User-Agent": CFG.ua },
       body: JSON.stringify({ model: e.model, messages: [{ role: "user", content: "hi" }], max_tokens: 1, stream: false }),
+      signal: AbortSignal.timeout(10000),
     });
     let msg = "";
     if (!res.ok) {
@@ -878,7 +881,9 @@ async function callWithRotation(requested, body, stream) {
     } catch (e) {
       lastErr = e;
       if (e.status === 200) markEmpty(key, e.message);   // HTTP 200 但空内容
-      else markResult(key, e.status, e.message, e.retryAfter || 0);
+      // provider_busy 是网关自己的并发闸排队满，不是上游限流：
+      // 若照常 markResult(429)，单来源瞬时并发会把当次被跳过的模型成批标进 600s 冷却
+      else if (e.type !== "provider_busy") markResult(key, e.status, e.message, e.retryAfter || 0);
       // auto 模式对所有上游故障都换模型重试（这是它存在的意义）
       // 普通模式只对限流类故障转移
       if (!auto) {
@@ -920,7 +925,7 @@ async function* parseUpstreamSSE(res) {
 
 // ── 协议：OpenAI Chat Completions（近直通）────────────────────────
 async function handleOpenAI(req, res, body) {
-  const stream = body.stream !== false;
+  const stream = body.stream === true;   // OpenAI 规范：缺省非流式（旧实现 !== false 会把不带 stream 的标准 SDK 请求当流式返回 SSE）
   const { res: up, model, failover, api } = await callWithRotation(body.model, {
     messages: body.messages,
     max_tokens: body.max_tokens,
@@ -1229,7 +1234,7 @@ const server = http.createServer(async (req, res) => {
         logReq(body.model, used, 200, ms);
         recordRequest({
           endpoint: url.pathname, requested: body.model || "", used,
-          status: 200, ms, stream: body.stream !== false,
+          status: 200, ms, stream: body.stream === true,
           failover: res.getHeader("x-keyless-failover") === "1",
         });
       } catch (e) {
@@ -1238,7 +1243,7 @@ const server = http.createServer(async (req, res) => {
           const status = e.status >= 400 && e.status < 600 ? e.status : 502;
           recordRequest({
             endpoint: url.pathname, requested: body.model || "", used: e.model || "",
-            status, ms: Date.now() - t0, stream: body.stream !== false,
+            status, ms: Date.now() - t0, stream: body.stream === true,
             failover: true, error: e.message,
           });
           if (url.pathname === "/v1/messages") {
@@ -1337,26 +1342,27 @@ function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toS
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 // ── 日志 ──────────────────────────────────────────────────────────
+// proxy.log（网关日志）与 requests.log（请求记录）必须是两个独立流：
+// 共用一个 logStream 会让先创建的 proxy.log 吞掉请求记录，requests.log 永远不会生成。
 let logStream = null;
+let reqLogStream = null;
+function openLog(name) {
+  fs.mkdirSync(CFG.logDir, { recursive: true });
+  return fs.createWriteStream(path.join(CFG.logDir, name), { flags: "a" });
+}
 function log(level, msg) {
   const line = JSON.stringify({ ts: new Date().toISOString(), level, msg });
   console.log(line);
   try {
-    if (!logStream) {
-      fs.mkdirSync(CFG.logDir, { recursive: true });
-      logStream = fs.createWriteStream(path.join(CFG.logDir, "proxy.log"), { flags: "a" });
-    }
+    if (!logStream) logStream = openLog("proxy.log");
     logStream.write(line + "\n");
   } catch {}
 }
 function logReq(requested, used, status, ms) {
   const line = JSON.stringify({ ts: new Date().toISOString(), requested, used, status, ms });
   try {
-    if (!logStream) {
-      fs.mkdirSync(CFG.logDir, { recursive: true });
-      logStream = fs.createWriteStream(path.join(CFG.logDir, "requests.log"), { flags: "a" });
-    }
-    logStream.write(line + "\n");
+    if (!reqLogStream) reqLogStream = openLog("requests.log");
+    reqLogStream.write(line + "\n");
   } catch {}
 }
 

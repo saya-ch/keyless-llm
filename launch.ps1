@@ -42,7 +42,7 @@ Write-Host ("  " + ("-" * 46)) -ForegroundColor DarkGray
 
 # ── 1. node ──────────────────────────────────────────────────────
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
-if (-not $nodeCmd) { Fail "找不到 node" "请先安装 Node.js 22+ 并确保在 PATH 中" }
+if (-not $nodeCmd) { Fail "找不到 node" "请先安装 Node.js 20+ 并确保在 PATH 中" }
 $node = $nodeCmd.Source
 
 # ── 2. 端口接管 ─────────────────────────────────────────────────
