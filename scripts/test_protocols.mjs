@@ -123,9 +123,10 @@ async function readSSE(res) {
   check("failover on 429", r.status === 200 && r.headers.get("x-keyless-failover") === "1" && r.headers.get("x-keyless-model") !== "limited-model", `hdr=${r.headers.get("x-keyless-model")}`);
 
   // ── 状态机：limited-model 进入 limited ──
+  // 注意 /v1/status 的模型 id 是 <来源>/<模型>，按 model 字段（裸名）匹配
   await new Promise((r2) => setTimeout(r2, 300));
   const st2 = await (await fetch(BASE + "/v1/status")).json();
-  const lm = st2.models.find((m) => m.id === "limited-model");
+  const lm = st2.models.find((m) => m.model === "limited-model");
   check("state machine limited", lm?.state === "limited" && lm.cooldownUntil > Date.now(), JSON.stringify(lm));
 
   // ── blocked-model 直接报错（403 也转移一次；全部冷却时暴露错误）──
