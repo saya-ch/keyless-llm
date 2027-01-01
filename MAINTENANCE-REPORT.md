@@ -191,3 +191,32 @@
 - `/v1/status` 不回显密钥（server.mjs:1288-1294 只返回 required/builtin 布尔）✓；requestLog 只存元信息不存 prompt/响应体 ✓（server.mjs:77-84）。
 - gate.mjs 两条路径（fetch 抛错 / 正常响应头）都正确 release，无槽位泄漏；test-gate 13/13 实测通过。
 - 快照 push 竞争处理（soft reset + 4 次重试）逻辑正确，且各 discover 线只读 rejected.json 避免写冲突的设计到位。
+
+---
+
+## 执行记录（2027-01-01，「立即」档已实施）
+
+分支 `maintenance/immediate-tier`（自 master 7bc2a7d 切出），逐项提交，未 push、未开 PR。
+
+| 提交 | 内容 |
+| --- | --- |
+| docs: 只读体检报告 | 本报告入库 |
+| fix(providers) H1 | chat / opencode / aihorde 置 enabled:false，providers.json 顶部新增 `_dispositionLog` 处置记录（2026-12-31 口径） |
+| fix(gateway) M1 | pickModel 转移目标排序改用 scoreModel（与 auto 同一套健康度评分，空闲分保留轮转效果） |
+| fix(gateway) M2 | /v1/chat/completions 缺省 stream 改 `=== true`（OpenAI 规范默认非流式），recordRequest 的 stream 字段同步对齐，test_protocols 补缺省用例 |
+| fix(gateway) M3 | logReq 独立 requests.log 流（openLog 助手），不再与 proxy.log 共用 |
+| fix(gateway) M4 | refreshModels / probeModel 两处 fetch 加 `AbortSignal.timeout(10000)` |
+| fix(gateway) M5 | callWithRotation catch 识别 `provider_busy` 跳过 markResult，避免本网关并发闸把模型级联标进 600s 冷却 |
+| chore M6 | 删除 models.catalog.json、scripts/build_catalog.py、server.mjs 的 catalogPath 配置与 FREE_NOSUFFIX 死常量 |
+| docs(readme) M8 | 六处口径对齐 + launch.ps1 提示语 |
+| test L8 | test_protocols 状态机断言改按 model 字段匹配（原断言结构性永假） |
+
+**两项决策的理由**：
+- **Node 版本选「README 降到 20」**：仓库代码未使用任何 Node 22 独有 API（fetch、AbortSignal.timeout、structuredClone 在 20 均可用），CI 六个 workflow 已在 node 20 上稳定跑了两个多月（快照每天都在提交）；统一到 20 让文档与 CI 承诺一致。反向升 CI 到 22 反而制造「用户环境 ≠ CI 环境」的回归面，没有对应收益。
+- **M6 选「删除」**：models.catalog.json 自 2026-10-25 停更、代码零引用（catalogPath 定义后全文无使用），README 也从未提及；唯一生成器 build_catalog.py 硬编码作者机器专属路径且读取的是另一套 providers.json 结构，没有「接活」价值。相关概念常量 FREE_NOSUFFIX 在 server.mjs 中同样零引用，一并清理。
+
+**验证结果（2027-01-01，本地 mock 上游，零上游流量）**：
+- `node scripts/test-gate.mjs`：13/13 通过。
+- `node scripts/test_protocols.mjs`：**18/18 通过**（修复前 15/17）——新增 `openai default non-stream` PASS；原失败的 `failover on 429`（M1 生效）与 `state machine limited`（L8 断言修正）转 PASS。
+- M3 旁证：测试运行日志目录出现独立的 requests.log（10 条请求记录），proxy.log 中请求记录为 0 条。
+- `node --check server.mjs` 通过。
