@@ -924,7 +924,7 @@ async function* parseUpstreamSSE(res) {
 
 // ── 协议：OpenAI Chat Completions（近直通）────────────────────────
 async function handleOpenAI(req, res, body) {
-  const stream = body.stream !== false;
+  const stream = body.stream === true;   // OpenAI 规范：缺省非流式（旧实现 !== false 会把不带 stream 的标准 SDK 请求当流式返回 SSE）
   const { res: up, model, failover, api } = await callWithRotation(body.model, {
     messages: body.messages,
     max_tokens: body.max_tokens,
@@ -1233,7 +1233,7 @@ const server = http.createServer(async (req, res) => {
         logReq(body.model, used, 200, ms);
         recordRequest({
           endpoint: url.pathname, requested: body.model || "", used,
-          status: 200, ms, stream: body.stream !== false,
+          status: 200, ms, stream: body.stream === true,
           failover: res.getHeader("x-keyless-failover") === "1",
         });
       } catch (e) {
@@ -1242,7 +1242,7 @@ const server = http.createServer(async (req, res) => {
           const status = e.status >= 400 && e.status < 600 ? e.status : 502;
           recordRequest({
             endpoint: url.pathname, requested: body.model || "", used: e.model || "",
-            status, ms: Date.now() - t0, stream: body.stream !== false,
+            status, ms: Date.now() - t0, stream: body.stream === true,
             failover: true, error: e.message,
           });
           if (url.pathname === "/v1/messages") {

@@ -60,6 +60,11 @@ async function readSSE(res) {
   const text = chunks.map((c) => c.choices?.[0]?.delta?.content || "").join("");
   check("openai stream", r.status === 200 && text.includes("Hello") && chunks.some((c) => c.usage), text);
 
+  // ── OpenAI 缺省 stream：规范默认非流式，应返回 JSON 而不是 SSE ──
+  r = await api("/v1/chat/completions", { model: "ok-model", messages: [{ role: "user", content: "hi" }] });
+  check("openai default non-stream", r.status === 200 && (r.headers.get("content-type") || "").includes("application/json"),
+    `content-type=${r.headers.get("content-type")}`);
+
   // ── Anthropic 非流式 ──
   r = await api("/v1/messages", { model: "ok-model", max_tokens: 100, messages: [{ role: "user", content: "hi" }], stream: false });
   j = await r.json();
