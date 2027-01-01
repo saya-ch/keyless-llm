@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T13:27:15.038Z",
+  "generatedAt": "2027-01-01T15:29:07.238Z",
   "env": "ci",
   "summary": {
     "providers": 7,
     "freeModels": 57,
-    "healthy": 38,
-    "limited": 5,
+    "healthy": 40,
+    "limited": 4,
     "blocked": 0,
-    "failed": 14
+    "failed": 13
   },
   "providers": [
     {
@@ -17,12 +17,12 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 491,
+      "modelsFound": 492,
       "freeModels": 21,
-      "ok": 7,
-      "limited": 4,
+      "ok": 10,
+      "limited": 2,
       "blocked": 0,
-      "failed": 10,
+      "failed": 9,
       "models": [
         {
           "model": "kilo-auto/free",
@@ -32,9 +32,9 @@
         },
         {
           "model": "prime-intellect/intellect-4:free",
-          "status": 429,
-          "state": "limited",
-          "error": "Provider returned error"
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         },
         {
           "model": "~recursive/flint-latest:free",
@@ -79,9 +79,15 @@
           "error": ""
         },
         {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
+        },
+        {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "status": 503,
-          "state": "limited",
+          "status": 200,
+          "state": "healthy",
           "error": ""
         },
         {
@@ -104,12 +110,6 @@
         },
         {
           "model": "recursive/flint-v1.0:free",
-          "status": 404,
-          "state": "unknown",
-          "error": ""
-        },
-        {
-          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
           "status": 404,
           "state": "unknown",
           "error": ""
@@ -206,15 +206,15 @@
         },
         {
           "model": "nvidia/step-3.7-flash",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
-        },
-        {
-          "model": "nvidia/mistral-nemotron",
           "status": 429,
           "state": "limited",
           "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
+        },
+        {
+          "model": "nvidia/mistral-nemotron",
+          "status": 200,
+          "state": "healthy",
+          "error": ""
         }
       ],
       "failStreak": 0,
@@ -331,8 +331,8 @@
       "modelsError": "",
       "modelsFound": 78,
       "freeModels": 6,
-      "ok": 3,
-      "limited": 0,
+      "ok": 2,
+      "limited": 1,
       "blocked": 0,
       "failed": 3,
       "models": [
@@ -350,9 +350,9 @@
         },
         {
           "model": "mistral-Nemo-Instruct-2407",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Too many requests. Please retry in 1 seconds."
         },
         {
           "model": "nemotron-3-nano:30b",
