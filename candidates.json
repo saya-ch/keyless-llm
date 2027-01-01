@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T11:15:59.851Z",
+  "generatedAt": "2027-01-01T12:57:27.735Z",
   "queries": [
     "free no-auth OpenAI-compatible API endpoint no API key required",
     "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
@@ -33,7 +33,7 @@
       "query": "openrouter alternative anonymous free api no signup",
       "searchBackend": "bing",
       "llmBackend": "规则兜底",
-      "found": 4
+      "found": 0
     },
     {
       "query": "免费大模型 API 匿名调用 chat completions 不用注册",
@@ -50,22 +50,10 @@
   ],
   "candidates": [
     {
-      "label": "openrouter.aiproducthub.cn",
-      "base": "https://openrouter.aiproducthub.cn",
+      "label": "text.pollinations.ai",
+      "base": "https://text.pollinations.ai/openai",
       "testModel": null,
-      "note": ""
-    },
-    {
-      "label": "baike.baidu.com",
-      "base": "https://baike.baidu.com",
-      "testModel": null,
-      "note": ""
-    },
-    {
-      "label": "openrouter.dev",
-      "base": "https://openrouter.dev",
-      "testModel": null,
-      "note": ""
+      "note": "种子兜底"
     }
   ]
 }
