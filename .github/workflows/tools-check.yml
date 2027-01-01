@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: tools-check
@@ -57,6 +58,24 @@ jobs:
             }
           '
 
+      - name: tools_rejected / model_missing 开修订 issue（同标题去重）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/check-tools-drift.mjs --out /tmp/tools-drift-issues.json
+          gh issue list --state open --limit 200 --json title > /tmp/open-issues.json
+          node -e '
+            const fs = require("fs");
+            const { spawnSync } = require("child_process");
+            const items = JSON.parse(fs.readFileSync("/tmp/tools-drift-issues.json", "utf8"));
+            const open = new Set(JSON.parse(fs.readFileSync("/tmp/open-issues.json", "utf8")).map((i) => i.title));
+            for (const it of items) {
+              if (open.has(it.title)) { console.log("同标题 open issue 已存在，跳过:", it.title); continue; }
+              const r = spawnSync("gh", ["issue", "create", "--title", it.title, "--body", it.body], { stdio: "inherit" });
+              if (r.status !== 0) process.exitCode = 1;
+            }
+          '
+
       - name: 提交快照
         run: |
           git config user.name  "github-actions[bot]"
@@ -81,3 +100,12 @@ jobs:
             done
             [ "$ok" = "1" ] || { echo "::error::push 重试 4 次仍失败"; exit 1; }
           fi
+
+      - name: 失败时开 issue 告警
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "[CI] ${{ github.workflow }} 失败：run ${{ github.run_id }}（job ${{ github.job }}）" \
+            --body "workflow ${{ github.workflow }} 的 run ${{ github.run_id }} 失败（job ${{ github.job }}，事件 ${{ github.event_name }}，ref ${{ github.ref_name }}）。日志：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
