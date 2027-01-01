@@ -172,10 +172,10 @@
 4. 删除或接活 models.catalog.json（M6）。
 
 ### 短期（1~2 周）
-5. 给 6 个 workflow 加失败告警：`if: failure()` 步骤开 issue（标题带 workflow 名 + run id），H2 闭环；probe.yml 对 `suggestDead` 连续 N 天的来源自动开处置 issue（H1 的自动化版）。
-6. tools-check 结果回写链路（M7）：issue 或自动 PR 修订 providers.json。
-7. 把 test-gate + test_protocols（修好 L8 断言）挂进 CI——纯离线 mock，零额度零成本，防测试再腐化。
-8. 加一个轻量 `test.yml`（或并入 probe.yml）：`node --check server.mjs` + 两个测试文件。
+5. ✅ **已实施（2027-01-01，分支 maintenance/short-term）** 给 6 个 workflow 加失败告警：`if: failure()` 步骤开 issue（标题带 workflow 名 + run id），H2 闭环；probe.yml 对 `suggestDead` 连续 N 天的来源自动开处置 issue（H1 的自动化版）。——落地时 workflow 已增至 7 个（新增 validate-source），连同新建 test.yml 共 8 个全部加上，标题含 workflow 名 + run id + 失败 job。
+6. ✅ **已实施（2027-01-01，分支 maintenance/short-term）** tools-check 结果回写链路（M7）：issue 或自动 PR 修订 providers.json。——落地为只开 issue（不做自动 PR），见 scripts/check-tools-drift.mjs。
+7. ✅ **已实施（2027-01-01，分支 maintenance/short-term）** 把 test-gate + test_protocols（修好 L8 断言）挂进 CI——纯离线 mock，零额度零成本，防测试再腐化。
+8. ✅ **已实施（2027-01-01，分支 maintenance/short-term）** 加一个轻量 `test.yml`（或并入 probe.yml）：`node --check server.mjs` + 两个测试文件。
 
 ### 中期（节奏性维护）
 9. staticModels 自动修剪：probe 连续 K 轮 model_missing 的模型从 staticModels 摘除，做成每月一次的「修剪 PR」。
@@ -325,3 +325,31 @@ verdict 三态：`keyless` 匿名真出字 / `limited` 匿名 429 / `not-keyless
   - `docs(report): 新增「新来源清单」小节（57 个候选实测记录）`
   - `chore(discover): 本地三条 discover 线候选池快照（2027-01-01）`
 - README 同步：来源表新增 `freeai` 行；截稿口径改为 2027-01-01：7 个启用来源、57 个免费模型
+
+---
+
+## 执行记录（2027-01-01，「短期」档已实施）
+
+分支 `maintenance/short-term`（自 origin/master 5611790 切出——任务下达时基线 f286f39，期间快照机器人又推了 5611790，取最新），逐项提交。
+
+| 提交 | 内容 |
+| --- | --- |
+| ci(alerts) H2 | 全部 workflow（原 6 个 + validate-source + 新建 test.yml，共 8 个）加 `if: failure()` 失败告警步骤（gh issue create，标题 `[CI] <workflow> 失败：run <run_id>（job <job>）`），permissions 全部补 `issues: write` |
+| ci(probe) H1 自动化 | 新增 scripts/check-stale-sources.mjs；probe.yml 校验快照后对 suggestDead 且 failStreak ≥ 3 的来源开处置 issue（同标题去重，标题不含会每天变化的 failStreak 数字） |
+| ci(tools) M7 回写 | 新增 scripts/check-tools-drift.mjs + probe-tools.mjs 累计 missingStreak；tools-check.yml 对 tools_rejected（立即）与连续 K=3 轮 model_missing 的模型开修订 issue（给出 tools:false / 移出 staticModels 的具体建议；同标题去重；只开 issue 不做自动 PR） |
+| ci(tests) 7/8 | 新增 test.yml：push（master/main）+ PR 触发，`node --check server.mjs` + test-gate.mjs + test_protocols.mjs（mock 上游 9911 + 网关 8899 + 临时 providers 文件，纯离线零额度） |
+| docs(report) | 本节 + §五短期四项标记已实施 |
+
+**设计要点**：
+- 去重口径：issue 标题对同一对象保持稳定（不带每天/每轮变化的数字），工作流用 `gh issue list --state open --json title` 拉 open 列表做同标题精确匹配，已存在就跳过，避免每天刷屏。
+- 阈值均可调：`KEYLESS_STALE_DAYS`（默认 3）、`KEYLESS_TOOLS_MISSING_K`（默认 3）。suggestDead 本身的阈值（本地 3 / CI 5）已高于 3，脚本再卡一道 `failStreak >= MIN_DAYS` 下限防手工快照误报。
+- probe-tools.mjs 的 missingStreak 与 probe-sources.mjs 的 failStreak 同款口径：读上一轮快照累计，任意成功归零。
+
+**验证结果（2027-01-01，本地）**：
+- 8 个 workflow YAML 全部可解析；全部 41 个 run 块 `bash -n` 语法检查 41/41 通过。
+- `node --check`：server.mjs、probe-tools.mjs、check-stale-sources.mjs、check-tools-drift.mjs 全过。
+- 按 test.yml 的启动序列复刻：mock 9911 + 网关 8899 + 临时 providers，test-gate 13/13、test_protocols 18/18。
+- check-tools-drift 对当前 snapshots/tools.json 实测：抓出 2 个真实 tools_rejected（llm7/mistral-Nemo-Instruct-2407、ovh/Qwen2.5-VL-72B-Instruct）。
+- check-stale-sources 对当前快照输出 0 项（无 suggestDead 来源，符合现状）；合成快照实测：suggestDead+failStreak 5 → 出 1 项、failStreak 2 → 不出、5→9 标题不变。
+- probe-tools missingStreak 实测（404 stub 上游）：两轮 1→2，恢复后归零；check-tools-drift K=2 触发 / K=3 不触发。
+- 去重逻辑实测：同标题 open issue 跳过、新标题走 gh issue create。验证中真实 gh 被调到，在仓库误建了测试 issue #2，已立即删除（`gh issue list --state all` 为空）。

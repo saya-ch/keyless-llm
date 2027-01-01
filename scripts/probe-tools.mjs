@@ -176,6 +176,17 @@ async function main() {
   );
   models.sort((a, b) => a.id.localeCompare(b.id));
 
+  // 连续 model_missing 轮数：读上一轮快照累计（与 probe-sources.mjs 的 failStreak 同款口径），
+  // 供 check-tools-drift.mjs 判定「连续 K 轮 model_missing」→ 开修订 issue。
+  const prevMissing = {};
+  try {
+    const prev = JSON.parse(fs.readFileSync(OUT, "utf8"));
+    for (const m of prev.models || []) prevMissing[m.id] = m.missingStreak || 0;
+  } catch { /* 首次运行没有历史 */ }
+  for (const m of models) {
+    m.missingStreak = m.verdict === "model_missing" ? (prevMissing[m.id] || 0) + 1 : 0;
+  }
+
   const count = (v) => models.filter((m) => m.verdict === v).length;
   const snap = {
     generatedAt: new Date().toISOString(),
