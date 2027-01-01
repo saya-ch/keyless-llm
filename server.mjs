@@ -1341,26 +1341,27 @@ function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toS
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 // ── 日志 ──────────────────────────────────────────────────────────
+// proxy.log（网关日志）与 requests.log（请求记录）必须是两个独立流：
+// 共用一个 logStream 会让先创建的 proxy.log 吞掉请求记录，requests.log 永远不会生成。
 let logStream = null;
+let reqLogStream = null;
+function openLog(name) {
+  fs.mkdirSync(CFG.logDir, { recursive: true });
+  return fs.createWriteStream(path.join(CFG.logDir, name), { flags: "a" });
+}
 function log(level, msg) {
   const line = JSON.stringify({ ts: new Date().toISOString(), level, msg });
   console.log(line);
   try {
-    if (!logStream) {
-      fs.mkdirSync(CFG.logDir, { recursive: true });
-      logStream = fs.createWriteStream(path.join(CFG.logDir, "proxy.log"), { flags: "a" });
-    }
+    if (!logStream) logStream = openLog("proxy.log");
     logStream.write(line + "\n");
   } catch {}
 }
 function logReq(requested, used, status, ms) {
   const line = JSON.stringify({ ts: new Date().toISOString(), requested, used, status, ms });
   try {
-    if (!logStream) {
-      fs.mkdirSync(CFG.logDir, { recursive: true });
-      logStream = fs.createWriteStream(path.join(CFG.logDir, "requests.log"), { flags: "a" });
-    }
-    logStream.write(line + "\n");
+    if (!reqLogStream) reqLogStream = openLog("requests.log");
+    reqLogStream.write(line + "\n");
   } catch {}
 }
 
