@@ -196,7 +196,7 @@ curl http://127.0.0.1:8788/v1/chat/completions \
 
 被排除的模型通过显式模型名仍然可以访问，auto 只是不再自动选它们。
 
-`tools` 的判定分两层：`providers.json` 里显式标注的 `tools: false` 优先级最高（实测确认不支持的就标上），其余靠各来源 `/models` 的元数据，未知的不误杀。`tools-check.yml` 每周用一次真实的 `tool_calls` 请求复核，结果落在 `snapshots/tools.json`——因为「声明支持」和「实际返回结构化 tool_calls」是两回事（遇到过声明支持但把工具调用当文本输出的端点）。
+`tools` 的判定分两层：`providers.json` 里显式标注的 `tools: false` 优先级最高（实测确认不支持的就标上），其余靠各来源 `/models` 的元数据，未知的不误杀。`tools-check.yml` 每周用一次真实的 `tool_calls` 请求复核，结果落在 `snapshots/tools.json`——因为「声明支持」和「实际返回结构化 tool_calls」是两回事（遇到过声明支持但把工具调用当文本输出的端点）。复核为 `tools_rejected` 的模型、以及连续 3 轮 `model_missing`（模型已下线）的模型，会在 `tools-check.yml` 跑完后自动开修订 issue（给出 `tools:false` 或移出 `staticModels` 的具体建议，同标题去重），由人确认后提 PR 改 `providers.json`。
 
 ### 怎么选、怎么重试
 
@@ -250,12 +250,16 @@ curl http://127.0.0.1:8788/v1/chat/completions \
 
 | workflow            | 触发                                | 作用                                     |
 | ------------------ | --------------------------------- | -------------------------------------- |
-| `probe.yml`        | 每日 UTC 3:17 + 改 `providers.json` 时        | 探测全部来源，自动提交 `snapshots/status.json` |
-| `discover.yml`     | 每日 UTC 4:23（**零配置**）   | agent 搜索新来源 → 候选清单 → 实测        |
-| `discover-aggregators.yml` | 每日 UTC 6:17         | 抓 GitHub 上人工维护的免费 LLM API 聚合清单 → 候选 → 实测 |
-| `discover-community.yml` | 每日 UTC 7:17           | 社区动态（Reddit / HN / V2EX / GitHub）→ agent 初筛 → 候选 → 实测 |
-| `validate-source.yml` | 改动 `providers.json` 的 PR        | **硬门禁**：新增来源必须通过免鉴权实测，不通过就 fail |
-| `tools-check.yml`  | 每周一 UTC 5:00 + 手动              | 实测 auto 池候选的工具调用能力，自动提交 `snapshots/tools.json` |
+| `probe.yml`        | 每日 UTC 3:17 + 改 `providers.json` 时 + 手动        | 探测全部来源，自动提交 `snapshots/status.json`；`suggestDead` 且连续失败 ≥ 3 天的来源自动开处置 issue（同标题去重） |
+| `discover.yml`     | 每日 UTC 4:23（**零配置**）+ 手动   | agent 搜索新来源 → 候选清单 → 实测        |
+| `discover-aggregators.yml` | 每日 UTC 6:17 + 手动         | 抓 GitHub 上人工维护的免费 LLM API 聚合清单 → 候选 → 实测 |
+| `discover-community.yml` | 每日 UTC 7:17 + 手动           | 社区动态（Reddit / HN / V2EX / GitHub）→ agent 初筛 → 候选 → 实测 |
+| `validate-source.yml` | 改动 `providers.json` 的 PR + 手动        | **硬门禁**：新增来源必须通过免鉴权实测，不通过就 fail |
+| `tools-check.yml`  | 每周一 UTC 5:00 + 手动              | 实测 auto 池候选的工具调用能力，自动提交 `snapshots/tools.json`；`tools_rejected` 与连续 3 轮 `model_missing` 的模型自动开修订 issue（同标题去重，只开 issue 不自动改） |
+| `test-opencode.yml` | 手动                              | 实测 OpenCode 免费车道（`scripts/test-opencode.mjs`） |
+| `test.yml`         | push（master/main）+ 任意 PR       | 离线测试：`node --check server.mjs` + `test-gate.mjs` + `test_protocols.mjs`（mock 上游，零额度） |
+
+全部 workflow 都带失败告警：任何一步失败时 `if: failure()` 步骤自动开 issue（标题 `[CI] <workflow> 失败：run <run_id>（job <job>）`，正文带触发事件与日志链接），各 workflow 的 `permissions` 均已声明 `issues: write`。probe / tools-check 的处置与修订 issue 按「同标题 open issue」去重，同一个问题只开一个、不会每天重复开。
 
 ### 用法
 
@@ -325,7 +329,7 @@ node scripts/validate-source.mjs --file candidates.json
 `probe-sources.mjs` 对每个来源累计 `failStreak`（连续多少轮没有可用模型）：
 
 - 有任何一个模型可用 → streak 立即归零
-- 连续失败达到阈值才标记 `suggestDead: true`，且**仅仅是"建议人工复核"，不会自动删除来源**
+- 连续失败达到阈值才标记 `suggestDead: true`，**不会自动删除或停用来源**；`probe.yml` 会对 `suggestDead` 且连续失败 ≥ 3 天的来源自动开一个处置 issue（同标题去重，只开一次），由人复核后决定停用还是复测放行
 - CI 环境下阈值自动 +2（默认 3 → 5），因为 CI 的失败更可能是 IP 问题而非来源问题
 
 快照里同时记录 `env: ci | local`，便于事后区分"这是哪台机器看到的结果"。
@@ -426,9 +430,11 @@ $env:PROBE_ON_START = "1"    # 启动时探一轮
 
 出网就一条路：本机正常网络。网关不做代理切换、不碰 Clash、不扫出口 IP——配额按 IP 计这件事由上游决定，本地多做一层切换只会把复杂度堆在自己身上。
 
-离线验证用本地 mock 上游，不需要凭据、不消耗额度、秒级完成：
+离线验证用本地 mock 上游，不需要凭据、不消耗额度、秒级完成（`test.yml` 每次 push 和 PR 都会自动跑这三件套）：
 
 ```bash
+node --check server.mjs             # 语法检查
+node scripts/test-gate.mjs          # 并发闸状态机
 node scripts/mock-upstream.mjs      # 单独启动 mock 上游
 node scripts/test_protocols.mjs     # 跑协议自检
 ```
@@ -446,10 +452,17 @@ keyless-llm/
 │   └── vendor/           # GSAP + ScrollTrigger，随仓库分发，不走 CDN
 ├── scripts/
 │   ├── probe-sources.mjs      # 来源巡检，写 snapshots/status.json
+│   ├── probe-tools.mjs        # 工具调用能力巡检，写 snapshots/tools.json
 │   ├── validate-source.mjs    # 免鉴权三态实测（keyless / limited / 拒绝）
 │   ├── discover-with-agent.mjs # agent 搜索新来源，产出候选清单
+│   ├── discover-aggregators.mjs # 抓聚合清单产出候选
+│   ├── discover-community.mjs # 社区动态产出候选
+│   ├── check-stale-sources.mjs # suggestDead 来源 → 处置 issue 清单（probe.yml 调）
+│   ├── check-tools-drift.mjs  # tools 漂移 → 修订 issue 清单（tools-check.yml 调）
 │   ├── mock-upstream.mjs      # 离线测试用的假上游
-│   └── test_protocols.mjs
+│   ├── test-gate.mjs          # 并发闸状态机测试
+│   ├── test_protocols.mjs     # 协议自检
+│   └── test-opencode.mjs      # OpenCode 免费车道实测
 └── docs/
     ├── 免鉴权大模型服务清单.md
     └── OpenCode本体逆向报告.md
