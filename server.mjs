@@ -274,9 +274,13 @@ function pickModel(requested) {
 
   // 需要转移：同来源优先（通常限流按来源计），再跨来源
   const hitPid = hit ? registry.get(hit).pid : (requested && requested.includes("/") ? requested.split("/")[0] : null);
+  // 转移目标按 scoreModel 健康度评分排序（与 auto 调度同一套评分）：
+  // 优先实测 healthy，其次 unknown，避免把最后一次尝试烧在从未验证的模型上；
+  // 空闲时长仍计分，保留「不反复消耗同一个模型」的轮转效果。
+  // 旧实现按 lastUsedAt 排序，前面有流量时会先选中未验证模型（test_protocols 可复现）。
   const ordered = freeKeys()
     .filter(available)
-    .sort((a, b) => ensureState(a).lastUsedAt - ensureState(b).lastUsedAt);
+    .sort((a, b) => scoreModel(b) - scoreModel(a));
   const samePid = hitPid ? ordered.filter((k) => registry.get(k).pid === hitPid) : [];
   const chosen = samePid[0] || ordered[0] || null;
 
