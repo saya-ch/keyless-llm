@@ -885,7 +885,9 @@ async function callWithRotation(requested, body, stream) {
     } catch (e) {
       lastErr = e;
       if (e.status === 200) markEmpty(key, e.message);   // HTTP 200 但空内容
-      else markResult(key, e.status, e.message, e.retryAfter || 0);
+      // provider_busy 是网关自己的并发闸排队满，不是上游限流：
+      // 若照常 markResult(429)，单来源瞬时并发会把当次被跳过的模型成批标进 600s 冷却
+      else if (e.type !== "provider_busy") markResult(key, e.status, e.message, e.retryAfter || 0);
       // auto 模式对所有上游故障都换模型重试（这是它存在的意义）
       // 普通模式只对限流类故障转移
       if (!auto) {
