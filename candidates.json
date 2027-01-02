@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:57:27.735Z",
+  "generatedAt": "2027-01-02T11:37:02.663Z",
   "queries": [
     "free no-auth OpenAI-compatible API endpoint no API key required",
     "免鉴权 大模型 API 免费 无需 key OpenAI 兼容",
@@ -52,6 +52,12 @@
     {
       "label": "text.pollinations.ai",
       "base": "https://text.pollinations.ai/openai",
+      "testModel": null,
+      "note": "种子兜底"
+    },
+    {
+      "label": "openrouter.ai",
+      "base": "https://openrouter.ai/api/v1",
       "testModel": null,
       "note": "种子兜底"
     }

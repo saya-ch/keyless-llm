@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T12:58:07.951Z",
+  "updatedAt": "2027-01-02T11:37:41.847Z",
   "entries": [
     {
       "base": "https://api.puter.com/v1",
@@ -635,8 +635,8 @@
       "base": "https://openrouter.ai/api/v1",
       "reason": "chat 返回 401：需要鉴权，不是免鉴权来源",
       "firstSeen": "2026-12-03T04:00:07.135Z",
-      "lastChecked": "2026-12-03T04:00:07.135Z",
-      "failCount": 1
+      "lastChecked": "2027-01-02T11:37:41.847Z",
+      "failCount": 2
     },
     {
       "base": "https://r.bing.com/rp/mq2km3vGlSmBhmoWmAFYcw09I0o.br.css",
