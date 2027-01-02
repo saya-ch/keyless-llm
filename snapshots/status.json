@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2027-01-01T15:29:07.238Z",
+  "generatedAt": "2027-01-02T10:36:26.744Z",
   "env": "ci",
   "summary": {
     "providers": 7,
     "freeModels": 57,
-    "healthy": 40,
-    "limited": 4,
+    "healthy": 33,
+    "limited": 11,
     "blocked": 0,
     "failed": 13
   },
@@ -17,10 +17,10 @@
       "base": "https://api.kilo.ai/api/gateway",
       "rate": "200 req/h/IP",
       "modelsError": "",
-      "modelsFound": 492,
+      "modelsFound": 493,
       "freeModels": 21,
-      "ok": 10,
-      "limited": 2,
+      "ok": 7,
+      "limited": 5,
       "blocked": 0,
       "failed": 9,
       "models": [
@@ -32,9 +32,9 @@
         },
         {
           "model": "prime-intellect/intellect-4:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Provider returned error"
         },
         {
           "model": "~recursive/flint-latest:free",
@@ -62,9 +62,9 @@
         },
         {
           "model": "particle-ai/particle-1:free",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Provider returned error"
         },
         {
           "model": "nvidia/nemotron-3.5-super-vl:free",
@@ -86,8 +86,8 @@
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "status": 200,
-          "state": "healthy",
+          "status": 503,
+          "state": "limited",
           "error": ""
         },
         {
@@ -187,22 +187,22 @@
       "modelsError": "",
       "modelsFound": 4,
       "freeModels": 4,
-      "ok": 3,
-      "limited": 1,
+      "ok": 0,
+      "limited": 4,
       "blocked": 0,
       "failed": 0,
       "models": [
         {
           "model": "nvidia/gpt-oss-120b",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         },
         {
           "model": "nvidia/step-3.7-flash",
@@ -212,12 +212,12 @@
         },
         {
           "model": "nvidia/mistral-nemotron",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Free model capacity exhausted — retry shortly, or use a paid model (from $0.002/request). Email hello@blockrun.ai for help. To get an answer now, use the paid model qwen/qwen3.7-flash ($0.03 input / $0.13 output per 1M tokens): top up $5 in USDC on Base and call anything (https://blockrun.ai/docs/getting-started/wallet-setup)."
         }
       ],
-      "failStreak": 0,
+      "failStreak": 1,
       "suggestDead": false
     },
     {
@@ -331,8 +331,8 @@
       "modelsError": "",
       "modelsFound": 78,
       "freeModels": 6,
-      "ok": 2,
-      "limited": 1,
+      "ok": 1,
+      "limited": 2,
       "blocked": 0,
       "failed": 3,
       "models": [
@@ -344,9 +344,9 @@
         },
         {
           "model": "gpt-oss:20b",
-          "status": 200,
-          "state": "healthy",
-          "error": ""
+          "status": 429,
+          "state": "limited",
+          "error": "Too many requests. Please retry in 1 seconds."
         },
         {
           "model": "mistral-Nemo-Instruct-2407",
